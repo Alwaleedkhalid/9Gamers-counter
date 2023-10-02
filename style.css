@@ -88,6 +88,10 @@ button {
     border: 0;
 }
 
+hr{
+  display: none !important;
+}
+
 @media only screen and (max-width: 600px){
 	/*Big smartphones [426px -> 600px]*/
   .frame {
