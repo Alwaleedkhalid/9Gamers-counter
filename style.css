@@ -136,7 +136,7 @@ hr{
 	/*Big smartphones [426px -> 600px]*/
   .frame {
     position: absolute;
-    top: 45%;
+    top: 50%;
     left: 56%;
     width: 350px;
     height: 350px;
