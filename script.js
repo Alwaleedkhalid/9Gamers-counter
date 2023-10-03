@@ -99,5 +99,10 @@ plusBtn2.addEventListener("click", () => {
 });
 
 
+//random number
+
+
+
+
 
 

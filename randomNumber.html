@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>يا رب اللي ببالي</title>
+    <script type="text/javascript" src="script.js"></script>
+
+</head>
+
+<body>
+
+    <input type="text" id="min" value="1" hidden>
+    <input type="text" id="max" value="8" hidden>
+
+    <button id="random">Click Me</button>
+
+    <p id="demo" style="font-size: 30px;"></p>
+
+</body>
+
+<script>
+    let random = document.getElementById("random");
+    let demo = document.getElementById("demo");
+
+    let min = document.getElementById("min").value;
+    let max = document.getElementById("max").value;
+
+    random.addEventListener("click", () => {
+        alert("work");
+        demo.innerHTML = max;
+    });
+</script>
+
+</html>
