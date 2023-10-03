@@ -9,9 +9,10 @@
   margin-top: -200px;
   margin-left: -200px;
   border-radius: 2px;
-  box-shadow: 4px 8px 16px 0 rgba(0, 0, 0, 0.1);
+  /* box-shadow: 4px 8px 16px 0 rgba(0, 0, 0, 0.1); */
   overflow: hidden;
-  background: #f7f4f4;
+  /* background: #f7f4f4; */
+  background: #ffffff;
   color: #333;
   font-family: "Open Sans", Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -20,15 +21,15 @@
 
 .center {
   position: absolute;
-  top: 50%;
-  left: 50%;
+  top: 15%;
+  left: 16%;
   transform: translate(-50%, -50%);
 }
 
 .center1 {
   position: absolute;
-  top: 78%;
-  left: 50%;
+  top: 61%;
+  left: 16%;
   transform: translate(-50%, -50%);
 }
 
@@ -154,8 +155,8 @@ hr{
 
   .center {
     position: absolute;
-    top: 22%;
-    left: 50%;
+    top: 10%;
+    left: 15%;
     transform: translate(-50%, -50%);
 }
 hr{
