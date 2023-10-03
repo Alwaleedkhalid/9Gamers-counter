@@ -5,6 +5,9 @@
 /* 9 Gamers omage png */
 /* https://i.ibb.co/HprWJKV/9-Gamers-logo.png */
 
+body{
+  margin: 0;
+}
 
 .flex-container {
   display: flex;
@@ -20,7 +23,7 @@ p{
   text-align: right;
   color: black;
   font-family: 'Amiri Quran', serif;
-  margin: 20px 20px 0px 0px;
+  margin: 17px 27px 0px 0px;
 }
 svg{
   margin: -35px 0px 0px -35px;
@@ -161,7 +164,7 @@ hr{
   display: none !important;
 }
 
-@media only screen and (max-width: 600px){
+@media only screen and (min-width: 600px){
 	/*Big smartphones [426px -> 600px]*/
   .frame {
     position: absolute;
@@ -195,5 +198,60 @@ hr{
   left: 50%;
   border: 0;
   border-top: 3px solid #f6fafe;
+}
+}
+
+@media only screen and (min-width: 850px){
+	/*Big smartphones [426px -> 600px]*/
+  p{
+    margin: 0px 70px 0px 0px;
+  }
+  svg {
+    margin: -51px 0px 0px -20px;
+  }
+  .frame {
+    position: absolute;
+    top: 50%;
+    left: 56%;
+    width: 350px;
+    height: 350px;
+    margin-top: -200px;
+    margin-left: -200px;
+    border-radius: 2px;
+    /* box-shadow: 4px 8px 16px 0 rgba(0, 0, 0, 0.1); */
+    overflow: hidden;
+    /* background: #f7f4f4; */
+    background: #ffffff;
+    color: #333;
+    font-family: "Open Sans", Helvetica, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .center {
+    position: absolute;
+    top: 10%;
+    left: 15%;
+    transform: translate(-50%, -50%);
+}
+hr{
+  display: block !important;
+  position: sticky;
+  top: 50%;
+  left: 50%;
+  border: 0;
+  border-top: 3px solid #f6fafe;
+}
+.center {
+  position: absolute;
+  top: 16%;
+  left: 4%;
+  transform: translate(-50%, -50%);
+}
+.center1 {
+  position: absolute;
+  top: 58%;
+  left: 4%;
+  transform: translate(-50%, -50%);
 }
 }
