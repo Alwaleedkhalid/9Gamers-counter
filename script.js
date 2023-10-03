@@ -26,7 +26,7 @@ minusBtn.addEventListener("click", () => {
         swal("Invalid Value!", {
             icon: "error",
             button: false,
-          });
+        });
           
         countNum = 0;
         count.innerHTML = countNum;

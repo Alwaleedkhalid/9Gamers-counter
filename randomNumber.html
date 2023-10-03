@@ -5,32 +5,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>يا رب اللي ببالي</title>
-    <script type="text/javascript" src="script.js"></script>
 
 </head>
 
 <body>
-
-    <input type="text" id="min" value="1" hidden>
-    <input type="text" id="max" value="8" hidden>
-
-    <button id="random">Click Me</button>
-
-    <p id="demo" style="font-size: 30px;"></p>
+    <div>
+        <input id="max" type="number" pattern="[0-9]*" inputmode="numeric">
+        <br>
+        <button id="randombtn">Click Me</button>
+        <br>
+        <p id="randomnumber" style="font-size: 30px;"></p>
+    </div>
 
 </body>
 
+<script src="random-js.min.js"></script>
+
 <script>
-    let random = document.getElementById("random");
-    let demo = document.getElementById("demo");
 
-    let min = document.getElementById("min").value;
-    let max = document.getElementById("max").value;
+    let randombtn = document.getElementById("randombtn");
+    let randomnumber = document.getElementById("randomnumber");
 
-    random.addEventListener("click", () => {
-        alert("work");
-        demo.innerHTML = max;
+    
+    randombtn.addEventListener("click", () => {
+        let max = parseInt(document.getElementById("max").value);
+        var random = new Random.Random();
+        randomnumber.innerHTML = random.integer(1, max);
+        var audio = new Audio('https://media.geeksforgeeks.org/wp-content/uploads/20190531135120/beep.mp3');
+        audio.play();
     });
 </script>
+
+
 
 </html>
