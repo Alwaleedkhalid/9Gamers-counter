@@ -1,5 +1,30 @@
 @import url(https://fonts.googleapis.com/css?family=Open+Sans:700,300);
 
+@import url('https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap');
+
+/* 9 Gamers omage png */
+/* https://i.ibb.co/HprWJKV/9-Gamers-logo.png */
+
+
+.flex-container {
+  display: flex;
+  justify-content: space-between;
+
+}
+
+.flex-container > div {
+  margin: 10px;
+  padding: 20px; 
+}
+p{
+  text-align: right;
+  color: black;
+  font-family: 'Amiri Quran', serif;
+  margin: 20px 20px 0px 0px;
+}
+svg{
+  margin: -35px 0px 0px -35px;
+}
 .frame {
   position: absolute;
   top: 50%;
@@ -98,6 +123,9 @@ button {
   outline: none;
   font-size: 2rem;
   padding: 15px;
+}
+button:hover {
+  background-color: none !important;
 }
 
 .button1 {
