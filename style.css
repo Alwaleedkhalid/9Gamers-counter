@@ -64,7 +64,10 @@ p {
   text-align: right;
   color: black;
   font-family: "Amiri Quran", serif;
-  margin: 17px 27px 0px 0px;
+  /* margin: 17px 27px 0px 0px; */
+  margin: 30px 0px 0px 0px;
+  align-items: center;
+  justify-content: center;
 }
 svg {
   margin: -34px 0px 0px -24px;
