@@ -87,6 +87,24 @@ svg {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+.frame_index {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 350px;
+  height: 350px;
+  margin-top: -200px;
+  margin-left: -200px;
+  border-radius: 2px;
+  /* box-shadow: 4px 8px 16px 0 rgba(0, 0, 0, 0.1); */
+  overflow: hidden;
+  /* background: #f7f4f4; */
+  background: #ffffff;
+  color: #333;
+  font-family: "Open Sans", Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 
 .center {
   position: absolute;
@@ -354,6 +372,25 @@ input.question:invalid ~ input[type="submit"] {
     position: absolute;
     top: 50%;
     left: 56%;
+    width: 350px;
+    height: 350px;
+    margin-top: -200px;
+    margin-left: -200px;
+    border-radius: 2px;
+    /* box-shadow: 4px 8px 16px 0 rgba(0, 0, 0, 0.1); */
+    overflow: hidden;
+    /* background: #f7f4f4; */
+    background: #ffffff;
+    color: #333;
+    font-family: "Open Sans", Helvetica, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .frame_index {
+    position: absolute;
+    top: 50%;
+    left: 61%;
     width: 350px;
     height: 350px;
     margin-top: -200px;
