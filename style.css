@@ -66,7 +66,7 @@ p {
   font-family: "Amiri Quran", serif;
   margin: 17px 27px 0px 0px;
 }
-svg {
+.logo_svg {
   margin: -34px 0px 0px -24px;
 }
 .frame {
@@ -390,7 +390,7 @@ input.question:invalid ~ input[type="submit"] {
   p {
     margin: 0px 70px 0px 0px;
   }
-  svg {
+  .logo_svg {
     margin: -51px 0px 0px -20px;
   }
   .frame {
