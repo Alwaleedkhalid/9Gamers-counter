@@ -47,14 +47,14 @@
 
     let randombtn = document.getElementById("randombtn");
     let randomnumber = document.getElementById("randomnumber");
+    let clearvalue = document.getElementById("max");
 
     
     randombtn.addEventListener("click", () => {
-        var numberinput = document.querySelector('input[type="number"]')
-        var v = numberinput.value // will be ""
-        console.log(v);
+
         let max = parseInt(document.getElementById("max").value);
         var random = new Random.Random();
+        clearvalue.value = '';
         randomnumber.innerHTML = random.integer(1, max);
         var audio = new Audio('https://media.geeksforgeeks.org/wp-content/uploads/20190531135120/beep.mp3');
         audio.play();
