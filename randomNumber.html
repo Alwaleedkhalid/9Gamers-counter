@@ -57,9 +57,11 @@
         let max = parseInt(document.getElementById("max").value);
         var random = new Random.Random();
         clearvalue.value = '';
-        randomnumber.innerHTML = random.integer(1, max);
-        var audio = new Audio('https://media.geeksforgeeks.org/wp-content/uploads/20190531135120/beep.mp3');
+        
+        // var audio = new Audio('  /wp-content/uploads/20190531135120/beep.mp3');
+        var audio = new Audio('/Users/macbook/Documents/GitHub/9Gamers-counter/bang-140381.mp3');
         audio.play();
+        randomnumber.innerHTML = random.integer(1, max);
     });
 </script>
 
