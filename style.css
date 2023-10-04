@@ -237,7 +237,7 @@ hr {
 }
 
 input,
-span,
+.span_counter,
 label {
   font-family: "Handjet", cursive;
   display: block;
@@ -316,8 +316,8 @@ textarea.question:focus {
   margin-top: 35px;
 }
 
-input.question:focus + label > span,
-input.question:valid + label > span {
+input.question:focus + label > .span_counter,
+input.question:valid + label > .span_counter {
   top: -100px;
   right: -28px;
   font-size: 22px;
@@ -332,7 +332,7 @@ input.question:invalid {
   box-shadow: none;
 }
 
-input.question + label > span {
+input.question + label > .span_counter {
   font-weight: 300;
   margin: 0;
   position: absolute;

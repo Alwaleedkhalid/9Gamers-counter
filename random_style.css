@@ -1,0 +1,138 @@
+/* random number style */
+
+.center-div {
+    position: absolute;
+    left: 38%;
+    top: 22%;
+    font-family: "Handjet", cursive;
+  }
+  
+  input,
+  span,
+  label {
+    font-family: "Handjet", cursive;
+    display: block;
+    margin: 10px;
+    padding: 5px;
+    border: none;
+    font-size: 22px;
+  }
+  
+  .r_button {
+    padding: 25px 30px;
+    background-color: #050801;
+    color: #f40303;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    letter-spacing: 1px;
+    overflow: hidden;
+    font-family: "Handjet", cursive;
+    transition: 0.5s;
+    cursor: pointer;
+    margin: 4rem 2rem 2rem -3rem;
+  }
+  
+  .r_button:hover {
+    background: #f40303;
+    color: #050801;
+    box-shadow: 0 0 5px #f40303, 0 0 25px #f40303, 0 0 50px #f40303,
+      0 0 200px #f40303;
+    /* -webkit-box-reflect:below 1px linear-gradient(transparent, #0005); */
+  }
+  
+  input:focus {
+    outline: 0;
+  }
+  /* Question */
+  
+  input.question {
+    font-size: 48px;
+    font-weight: 300;
+    border-radius: 2px;
+    margin: 0;
+    border: none;
+    width: 80%;
+    background: rgba(0, 0, 0, 0);
+    transition: padding-top 0.2s ease, margin-top 0.2s ease;
+    overflow-x: hidden;
+  }
+  /* Underline and Placeholder */
+  
+  input.question + label {
+    display: block;
+    position: relative;
+    white-space: nowrap;
+    padding: 0;
+    margin: 0;
+    width: 0%;
+    direction: rtl !important;
+    border-top: 1px solid red;
+    -webkit-transition: width 0.4s ease;
+    transition: width 0.4s ease;
+    height: 0px;
+  }
+  
+  input.question:focus + label {
+    width: 50%;
+  }
+  
+  input.question:focus,
+  input.question:valid {
+    padding-top: 35px;
+  }
+  
+  textarea.question:valid,
+  textarea.question:focus {
+    margin-top: 35px;
+  }
+  
+  input.question:focus + label > span,
+  input.question:valid + label > span {
+    top: -100px;
+    right: -28px;
+    font-size: 22px;
+    color: #333;
+  }
+  
+  input.question:valid + label {
+    border-color: rgba(226, 2, 2, 0.773);
+  }
+  
+  input.question:invalid {
+    box-shadow: none;
+  }
+  
+  input.question + label > span {
+    font-weight: 300;
+    margin: 0;
+    position: absolute;
+    color: #8f8f8f;
+    font-size: 48px;
+    top: -8rem;
+    left: -2rem;
+    z-index: -1;
+    -webkit-transition: top 0.2s ease, font-size 0.2s ease, color 0.2s ease;
+    transition: top 0.2s ease, font-size 0.2s ease, color 0.2s ease;
+  }
+  
+  input.question:valid ~ input[type="submit"] {
+    -webkit-animation: appear 1s forwards;
+    animation: appear 1s forwards;
+  }
+  
+  input.question:invalid ~ input[type="submit"] {
+    display: none;
+  }
+  
+  @-webkit-keyframes appear {
+    100% {
+      opacity: 1;
+    }
+  }
+  
+  @keyframes appear {
+    100% {
+      opacity: 1;
+    }
+  }
