@@ -48,6 +48,9 @@ body{
   background-color: white;
   color: black;
   font-size: 22px;
+   align-items: center;
+  align-content: center;
+  
 }
 a:-webkit-any-link {
   /* color: none !important; */
