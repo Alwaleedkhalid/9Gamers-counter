@@ -60,6 +60,10 @@ a:-webkit-any-link {
   margin: 10px;
   padding: 20px;
 }
+
+.header_title{
+    margin: 17px 27px 0px 0px;
+}
 p {
   text-align: right;
   color: black;
