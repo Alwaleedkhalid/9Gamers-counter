@@ -1,19 +1,18 @@
 @import url(https://fonts.googleapis.com/css?family=Open+Sans:700,300);
 
-@import url('https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Handjet&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Handjet&display=swap");
 
 /* 9 Gamers omage png */
 /* https://i.ibb.co/HprWJKV/9-Gamers-logo.png */
 
-body{
+body {
   margin: 0;
 }
 
 .flex-container {
   display: flex;
   justify-content: space-between;
-
 }
 
 .index_link {
@@ -30,27 +29,27 @@ body{
   background-color: white;
 }
 
-.index_svg{
-  margin: 0rem 0rem 0rem 1rem;
+.index_svg {
+  margin: 2rem 0rem 0rem 2rem;
   width: 350px !important;
   height: 350px !important;
 }
 
-.col > .index_button, .index_button5 {
+.col > .index_button,
+.index_button5 {
   width: 100%;
   background: #ffffff;
   border: 0px;
   text-align: center;
 }
 
-.index_text{
-  font-family: 'Amiri Quran', serif;
+.index_text {
+  font-family: "Amiri Quran", serif;
   background-color: white;
   color: black;
   font-size: 22px;
-   align-items: center;
+  align-items: center;
   align-content: center;
-  
 }
 a:-webkit-any-link {
   /* color: none !important; */
@@ -59,15 +58,15 @@ a:-webkit-any-link {
 }
 .flex-container > div {
   margin: 10px;
-  padding: 20px; 
+  padding: 20px;
 }
-p{
+p {
   text-align: right;
   color: black;
-  font-family: 'Amiri Quran', serif;
+  font-family: "Amiri Quran", serif;
   margin: 17px 27px 0px 0px;
 }
-svg{
+svg {
   margin: -34px 0px 0px -24px;
 }
 .frame {
@@ -94,6 +93,8 @@ svg{
   top: 15%;
   left: 16%;
   transform: translate(-50%, -50%);
+  align-items: center;
+  justify-content: center;
 }
 
 .center1 {
@@ -101,6 +102,8 @@ svg{
   top: 61%;
   left: 16%;
   transform: translate(-50%, -50%);
+  align-items: center;
+  justify-content: center;
 }
 
 .container {
@@ -189,20 +192,20 @@ button {
 /* alert themeing */
 
 .swal-text {
-    font-family: "Open Sans", Helvetica, sans-serif;
-    font-size: 1.5rem;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+  font-family: "Open Sans", Helvetica, sans-serif;
+  font-size: 1.5rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .swal-overlay {
   background-color: rgba(228, 221, 221, 0.45);
 }
 .no-border {
-    border: 0;
+  border: 0;
 }
 
-hr{
+hr {
   display: none !important;
 }
 
@@ -212,13 +215,13 @@ hr{
   position: absolute;
   left: 38%;
   top: 22%;
-  font-family: 'Handjet', cursive;
+  font-family: "Handjet", cursive;
 }
 
 input,
 span,
 label {
-  font-family: 'Handjet', cursive;
+  font-family: "Handjet", cursive;
   display: block;
   margin: 10px;
   padding: 5px;
@@ -235,20 +238,18 @@ label {
   border-radius: 5px;
   letter-spacing: 1px;
   overflow: hidden;
-  font-family: 'Handjet', cursive;
+  font-family: "Handjet", cursive;
   transition: 0.5s;
   cursor: pointer;
   margin: 4rem 2rem 2rem -3rem;
 }
 
-.r_button:hover{
+.r_button:hover {
   background: #f40303;
   color: #050801;
-  box-shadow: 0 0 5px #f40303,
-              0 0 25px #f40303,
-              0 0 50px #f40303,
-              0 0 200px #f40303;
-   /* -webkit-box-reflect:below 1px linear-gradient(transparent, #0005); */
+  box-shadow: 0 0 5px #f40303, 0 0 25px #f40303, 0 0 50px #f40303,
+    0 0 200px #f40303;
+  /* -webkit-box-reflect:below 1px linear-gradient(transparent, #0005); */
 }
 
 input:focus {
@@ -265,7 +266,7 @@ input.question {
   width: 80%;
   background: rgba(0, 0, 0, 0);
   transition: padding-top 0.2s ease, margin-top 0.2s ease;
-  overflow-x: hidden; 
+  overflow-x: hidden;
 }
 /* Underline and Placeholder */
 
@@ -305,7 +306,6 @@ input.question:valid + label > span {
   color: #333;
 }
 
-
 input.question:valid + label {
   border-color: rgba(226, 2, 2, 0.773);
 }
@@ -318,7 +318,7 @@ input.question + label > span {
   font-weight: 300;
   margin: 0;
   position: absolute;
-  color: #8F8F8F;
+  color: #8f8f8f;
   font-size: 48px;
   top: -8rem;
   left: -2rem;
@@ -326,7 +326,6 @@ input.question + label > span {
   -webkit-transition: top 0.2s ease, font-size 0.2s ease, color 0.2s ease;
   transition: top 0.2s ease, font-size 0.2s ease, color 0.2s ease;
 }
-
 
 input.question:valid ~ input[type="submit"] {
   -webkit-animation: appear 1s forwards;
@@ -349,8 +348,8 @@ input.question:invalid ~ input[type="submit"] {
   }
 }
 
-@media only screen and (max-width: 600px){
-	/*Big smartphones [426px -> 600px]*/
+@media only screen and (max-width: 600px) {
+  /*Big smartphones [426px -> 600px]*/
   .frame {
     position: absolute;
     top: 50%;
@@ -375,20 +374,20 @@ input.question:invalid ~ input[type="submit"] {
     top: 10%;
     left: 15%;
     transform: translate(-50%, -50%);
-}
-hr{
-  display: block !important;
-  position: sticky;
-  top: 50%;
-  left: 50%;
-  border: 0;
-  border-top: 3px solid #f6fafe;
-}
+  }
+  hr {
+    display: block !important;
+    position: sticky;
+    top: 50%;
+    left: 50%;
+    border: 0;
+    border-top: 3px solid #f6fafe;
+  }
 }
 
-@media only screen and (min-width: 850px){
-	/*Big smartphones [426px -> 600px]*/
-  p{
+@media only screen and (min-width: 850px) {
+  /*Big smartphones [426px -> 600px]*/
+  p {
     margin: 0px 70px 0px 0px;
   }
   svg {
@@ -418,25 +417,25 @@ hr{
     top: 10%;
     left: 15%;
     transform: translate(-50%, -50%);
-}
-hr{
-  display: block !important;
-  position: sticky;
-  top: 50%;
-  left: 50%;
-  border: 0;
-  border-top: 3px solid #f6fafe;
-}
-.center {
-  position: absolute;
-  top: 16%;
-  left: 4%;
-  transform: translate(-50%, -50%);
-}
-.center1 {
-  position: absolute;
-  top: 58%;
-  left: 4%;
-  transform: translate(-50%, -50%);
-}
+  }
+  hr {
+    display: block !important;
+    position: sticky;
+    top: 50%;
+    left: 50%;
+    border: 0;
+    border-top: 3px solid #f6fafe;
+  }
+  .center {
+    position: absolute;
+    top: 16%;
+    left: 4%;
+    transform: translate(-50%, -50%);
+  }
+  .center1 {
+    position: absolute;
+    top: 58%;
+    left: 4%;
+    transform: translate(-50%, -50%);
+  }
 }
