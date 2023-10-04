@@ -197,7 +197,7 @@ label {
   font-family: 'Handjet', cursive;
   transition: 0.5s;
   cursor: pointer;
-  margin: 3rem 0rem 0rem -5rem;
+  margin: 4rem 2rem 2rem -3rem;
 }
 
 .r_button:hover{
