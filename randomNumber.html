@@ -55,7 +55,7 @@
     randombtn.addEventListener("click", () => {
 
         let max = parseInt(document.getElementById("max").value);
-        console.log(max);
+        alert(max);
         var random = new Random.Random();
         clearvalue.value = '';
         randomnumber.innerHTML = random.integer(1, max);
