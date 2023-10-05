@@ -33,7 +33,7 @@
         <!-- <input id="max" type="number" pattern="[0-9]*" inputmode="numeric"> -->
         <br>
         
-        <input id="max" type="number" pattern="[0-9]*" inputmode="numeric" class="question" required autocomplete="off" />
+        <input id="max" type="number" pattern="\d*" inputmode="numeric" class="question" required autocomplete="off" />
         <label for="nme"><span class="span_counter">كم حنا؟</span></label>
         
         <button id="randombtn" class="r_button">ارررررعــص</button>
@@ -55,6 +55,7 @@
     randombtn.addEventListener("click", () => {
 
         let max = parseInt(document.getElementById("max").value);
+        console.log(max);
         var random = new Random.Random();
         clearvalue.value = '';
         randomnumber.innerHTML = random.integer(1, max);
