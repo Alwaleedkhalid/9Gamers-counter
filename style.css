@@ -67,8 +67,7 @@ a:-webkit-any-link {
 p {
   text-align: right;
   color: black;
-  /* font-family: "Amiri Quran", serif; */
-  font-family: "Open Sans", Helvetica, sans-serif;
+  font-family: "Amiri Quran", serif; 
   /* margin: 17px 27px 0px 0px; */
   margin: 30px 0px 0px 0px;
   align-items: center;
