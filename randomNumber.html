@@ -40,7 +40,7 @@
         <button id="randombtn" class="r_button">ارررررعــص</button>
         <br>
 
-        <svg xmlns="http://www.w3.org/2000/svg" id="loadingsvg" xmlns:xlink="http://www.w3.org/1999/xlink" style="margin: 2rem 0rem 0rem -4rem; background: rgb(255, 255, 255); display: block; shape-rendering: auto; display:none !important;" width="200px" height="200px" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid">
+        <svg xmlns="http://www.w3.org/2000/svg" id="loadingsvg" xmlns:xlink="http://www.w3.org/1999/xlink" style="margin: 2rem 0rem 0rem -4rem; background: rgb(255, 255, 255); display: block; shape-rendering: auto; display:none !important;" width="170px" height="170px" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid">
             <g transform="rotate(0 50 50)">
               <rect x="47" y="24" rx="3" ry="6" width="6" height="12" fill="#fe718d">
                 <animate attributeName="opacity" values="1;0" keyTimes="0;1" dur="1s" begin="-0.9166666666666666s" repeatCount="indefinite"/>
@@ -123,6 +123,16 @@
             randomnumber.innerHTML = '';
             loadingsvg.style = "display:block;"
             loadingsvg.style.margin = "2rem 0rem 0rem -4rem";
+            //play audio and find 
+            // var audio = new Audio('https://9gamers.netlify.app/bang-140381.mp3');
+            // audio.play();
+
+            // audio.addEventListener("canplaythrough", function () {
+            //         setTimeout(function(){
+            //             audio.pause();
+            //         },
+            //         6000);
+            // }, false); 
         }
 
         
@@ -134,7 +144,7 @@
             randomnumber.innerHTML = random.integer(1, max);
             // var audio = new Audio('https://media.geeksforgeeks.org/wp-content/uploads/20190531135120/beep.mp3');
             // var audio = new Audio('http://commondatastorage.googleapis.com/codeskulptor-assets/Collision8-Bit.ogg');
-            audio.play();
+           
         }, "2000");
             
         
