@@ -308,7 +308,7 @@ input.question + label {
   padding: 0;
   margin: 0;
   width: 0%;
-  direction: rtl !important;
+  /* direction: rtl !important; */
   border-top: 1px solid red;
   -webkit-transition: width 0.4s ease;
   transition: width 0.4s ease;
