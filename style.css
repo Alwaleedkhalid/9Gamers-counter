@@ -335,6 +335,7 @@ input.question:valid + label > .span_counter {
   right: 0px;
   font-size: 30px;
   color: #333;
+  left: -0.5rem;
 }
 
 input.question:valid + label {
