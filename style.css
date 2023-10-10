@@ -368,6 +368,12 @@ input.question:invalid ~ input[type="submit"] {
   display: none;
 }
 
+#loadingsvg{
+  margin: 2rem 0rem 0rem -0.5rem !important;
+}
+
+  
+
 
 @-webkit-keyframes appear {
   100% {
