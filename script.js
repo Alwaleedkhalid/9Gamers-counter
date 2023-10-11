@@ -15,6 +15,25 @@ let plusBtn2 = document.getElementById("plus-btn2");
 let countNum2 = 0;
 count2.innerHTML = countNum2;
 
+// team 3
+
+let minusBtn3 = document.getElementById("minus-btn3");
+let count3 = document.getElementById("count3");
+let plusBtn3 = document.getElementById("plus-btn3");
+
+let countNum3 = 0;
+count3.innerHTML = countNum3;
+
+// team 4
+
+let minusBtn4 = document.getElementById("minus-btn4");
+let count4 = document.getElementById("count4");
+let plusBtn4 = document.getElementById("plus-btn4");
+
+let countNum4 = 0;
+count4.innerHTML = countNum4;
+
+
 //minus function team 1
 minusBtn.addEventListener("click", () => {
 	countNum -= 1;
@@ -99,7 +118,94 @@ plusBtn2.addEventListener("click", () => {
 });
 
 
-//random number
+//minus function team 3
+minusBtn3.addEventListener("click", () => {
+	countNum3 -= 1;
+	count3.innerHTML = countNum3;
+    let update_value = document.getElementById("count3").innerHTML;
+
+    if (update_value < 0) {
+        // https://sweetalert.js.org/docs/
+        swal("Invalid Value!", {
+            icon: "error",
+            button: false,
+          });
+        
+        countNum3 = 0;
+        count3.innerHTML = countNum3;
+
+    }
+});
+
+//plus function team 3
+plusBtn3.addEventListener("click", () => {
+	countNum3 += 1;
+	count3.innerHTML = countNum3;
+    let update_value = document.getElementById("count3").innerHTML;
+    console.log(update_value);
+
+    if (update_value >= 5) {
+        setTimeout(() => { 
+                
+            swal("Winners!", {
+                icon: "success",
+                button: false,
+            });   
+            
+            countNum = 0;
+            countNum3 = 0;
+            count.innerHTML = countNum;
+            count3.innerHTML = countNum3;
+          }, 100); 
+    }
+});
+
+
+//minus function team 4
+minusBtn4.addEventListener("click", () => {
+	countNum4 -= 1;
+	count4.innerHTML = countNum4;
+    let update_value = document.getElementById("count4").innerHTML;
+
+    if (update_value < 0) {
+        // https://sweetalert.js.org/docs/
+        swal("Invalid Value!", {
+            icon: "error",
+            button: false,
+          });
+        
+        countNum4 = 0;
+        count4.innerHTML = countNum4;
+
+    }
+});
+
+//plus function team 4
+plusBtn4.addEventListener("click", () => {
+	countNum4 += 1;
+	count4.innerHTML = countNum4;
+    let update_value = document.getElementById("count4").innerHTML;
+    console.log(update_value);
+
+    if (update_value >= 5) {
+        setTimeout(() => { 
+                
+            swal("Winners!", {
+                icon: "success",
+                button: false,
+            });   
+            
+            countNum = 0;
+            countNum4 = 0;
+            count.innerHTML = countNum;
+            count4.innerHTML = countNum4;
+          }, 100); 
+    }
+});
+
+
+
+
 
 
 
