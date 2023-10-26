@@ -135,14 +135,17 @@
             // }, false); 
         }
 
-        
+        let sounds = ['/sounds/AUDIO-2023-10-25-20-36-59.m4a','/sounds/AUDIO-2023-10-25-20-36-35.m4a','/sounds/AUDIO-2023-10-25-20-36-22.m4a'];
+        var randomReactions = sounds[Math.floor(Math.random()*sounds.length)];
+        console.log(randomReactions);
 
         setTimeout(() => {
             loadingsvg.style = "display:none;"
             var random = new Random.Random();
             clearvalue.value = '';
             randomnumber.innerHTML = random.integer(1, max);
-            // var audio = new Audio('https://media.geeksforgeeks.org/wp-content/uploads/20190531135120/beep.mp3');
+            var audio = new Audio(randomReactions);
+            audio.play();
             // var audio = new Audio('http://commondatastorage.googleapis.com/codeskulptor-assets/Collision8-Bit.ogg');
            
         }, "2000");

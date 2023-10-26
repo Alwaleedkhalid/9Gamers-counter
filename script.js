@@ -1,5 +1,6 @@
 // suber smash icons link
 // https://www.ssbwiki.com/Category:Head_icons_(SSBU)
+// https://ssb.wiki.gallery/images/f/fe/KingDededeHeadSSBUWebsite.png 
 
 // team 1
 let minusBtn = document.getElementById("minus-btn");
@@ -66,13 +67,17 @@ plusBtn.addEventListener("click", () => {
         setTimeout(() => { 
                 
             swal("Winners!", {
-                icon: "https://ssb.wiki.gallery/images/f/fe/KingDededeHeadSSBUWebsite.png",
+                icon: "https://ssb.wiki.gallery/images/b/be/ROBHeadSSBUWebsite.png",
                 button: false,
             });   
             countNum = 0;
             countNum2 = 0;
+            countNum3 = 0;
+            countNum4 = 0;
             count.innerHTML = countNum;
             count2.innerHTML = countNum2;
+            count3.innerHTML = countNum3;
+            count4.innerHTML = countNum4;
           }, 100); 
     }
 });
@@ -114,8 +119,12 @@ plusBtn2.addEventListener("click", () => {
             
             countNum = 0;
             countNum2 = 0;
+            countNum3 = 0;
+            countNum4 = 0;
             count.innerHTML = countNum;
             count2.innerHTML = countNum2;
+            count3.innerHTML = countNum3;
+            count4.innerHTML = countNum4;
           }, 100); 
     }
 });
@@ -151,14 +160,18 @@ plusBtn3.addEventListener("click", () => {
         setTimeout(() => { 
                 
             swal("Winners!", {
-                icon: "success",
+                icon: "https://ssb.wiki.gallery/images/1/1d/Little_Mac_Palette_%28SSBU%29.png",
                 button: false,
             });   
             
             countNum = 0;
+            countNum2 = 0;
             countNum3 = 0;
+            countNum4 = 0;
             count.innerHTML = countNum;
+            count2.innerHTML = countNum2;
             count3.innerHTML = countNum3;
+            count4.innerHTML = countNum4;
           }, 100); 
     }
 });
@@ -199,8 +212,12 @@ plusBtn4.addEventListener("click", () => {
             });   
             
             countNum = 0;
+            countNum2 = 0;
+            countNum3 = 0;
             countNum4 = 0;
             count.innerHTML = countNum;
+            count2.innerHTML = countNum2;
+            count3.innerHTML = countNum3;
             count4.innerHTML = countNum4;
           }, 100); 
     }
