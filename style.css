@@ -96,7 +96,7 @@ svg {
 }
 .frame2 {
   position: absolute;
-  top: 74%;
+  top: 80%;
   left: 56%;
   width: 350px;
   height: 350px;
@@ -458,7 +458,7 @@ input.question:invalid ~ input[type="submit"] {
   /*Big smartphones [426px -> 600px]*/
   .frame {
     position: absolute;
-    top: 34%;
+    top: 40%;
     left: 56%;
     width: 350px;
     height: 350px;
