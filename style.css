@@ -74,7 +74,7 @@ p {
   justify-content: center;
 }
 svg {
-  margin: -34px 0px 0px -24px;
+  margin: -47px 0px 0px -20px;
 }
 .frame {
   position: absolute;
@@ -535,6 +535,7 @@ input.question:invalid ~ input[type="submit"] {
   }
   svg {
     margin: -51px 0px 0px -20px;
+    /* margin: -47px 0px 0px -20px; */
   }
   .frame {
     position: absolute;
