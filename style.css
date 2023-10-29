@@ -46,8 +46,8 @@ body {
 .index_text {
   font-family:  "Handjet", cursive;
   background-color: white;
-  color: black;
-  font-size: 22px;
+  color: #b90403;
+  font-size: 30px;
   align-items: center;
   align-content: center;
 }
