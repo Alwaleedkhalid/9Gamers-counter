@@ -44,7 +44,7 @@ body {
 }
 
 .index_text {
-  font-family: "Amiri Quran", serif;
+  font-family:  "Handjet", cursive;
   background-color: white;
   color: black;
   font-size: 22px;
@@ -67,7 +67,7 @@ a:-webkit-any-link {
 p {
   text-align: right;
   color: black;
-  font-family: "Amiri Quran", serif; 
+  font-family:  "Handjet", cursive; 
   /* margin: 17px 27px 0px 0px; */
   margin: 30px 0px 0px 0px;
   align-items: center;
@@ -88,7 +88,7 @@ svg {
   /* box-shadow: 4px 8px 16px 0 rgba(0, 0, 0, 0.1); */
   overflow: hidden;
   /* background: #f7f4f4; */
-  background: #ffffff;
+  background: none;
   color: #333;
   font-family: "Open Sans", Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -124,7 +124,7 @@ svg {
   /* box-shadow: 4px 8px 16px 0 rgba(0, 0, 0, 0.1); */
   overflow: hidden;
   /* background: #f7f4f4; */
-  background: #ffffff;
+  background: none;
   color: #333;
   font-family: "Open Sans", Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -486,7 +486,7 @@ input.question:invalid ~ input[type="submit"] {
     /* box-shadow: 4px 8px 16px 0 rgba(0, 0, 0, 0.1); */
     overflow: hidden;
     /* background: #f7f4f4; */
-    background: #ffffff;
+    background: none;
     color: #333;
     font-family: "Open Sans", Helvetica, sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -505,7 +505,7 @@ input.question:invalid ~ input[type="submit"] {
     /* box-shadow: 4px 8px 16px 0 rgba(0, 0, 0, 0.1); */
     overflow: hidden;
     /* background: #f7f4f4; */
-    background: #ffffff;
+    background: none;
     color: #333;
     font-family: "Open Sans", Helvetica, sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -548,7 +548,7 @@ input.question:invalid ~ input[type="submit"] {
     /* box-shadow: 4px 8px 16px 0 rgba(0, 0, 0, 0.1); */
     overflow: hidden;
     /* background: #f7f4f4; */
-    background: #ffffff;
+    background: none;
     color: #333;
     font-family: "Open Sans", Helvetica, sans-serif;
     -webkit-font-smoothing: antialiased;
