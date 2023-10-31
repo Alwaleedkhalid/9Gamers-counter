@@ -454,7 +454,7 @@ input.question:invalid ~ input[type="submit"] {
 }
 
 #loadingsvg{
-  margin: 2rem 0rem 0rem -2.5rem !important;
+  margin: 3rem 0rem 0rem -1.5rem !important
 }
 
   

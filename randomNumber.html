@@ -124,7 +124,7 @@
             loadingsvg.style = "display:block;"
             loadingsvg.style.margin = "2rem 0rem 0rem -4rem";
             //play audio and find 
-            // var audio = new Audio('https://9gamers.netlify.app/bang-140381.mp3');
+            // var audio = new Audio('https://9gamers.netlify.app/allebebaly.mp3');
             // audio.play();
 
             // audio.addEventListener("canplaythrough", function () {
@@ -136,7 +136,7 @@
         }
 
 
-        let sounds = ['https://9gamers.netlify.app/audio-2023-10-25-20-36-59.mp3','https://9gamers.netlify.app/audio-2023-10-25-20-36-35.mp3','https://9gamers.netlify.app/audio-2023-10-25-20-36-22.mp3'];
+        let sounds = ['https://9gamers.netlify.app/allebebaly.mp3','https://9gamers.netlify.app/astagberollah.mp3','https://9gamers.netlify.app/gooutside.mp3'];
         var randomReactions = sounds[Math.floor(Math.random()*sounds.length)];
         // alert(randomReactions);
 
@@ -145,6 +145,7 @@
             var random = new Random.Random();
             clearvalue.value = '';
             var audio = new Audio(randomReactions);
+            // var audio = new Audio('/gooutside.mp3');
             audio.play();
             randomnumber.innerHTML = random.integer(1, max);
         }, "2000");
