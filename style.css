@@ -329,8 +329,9 @@ hr {
 }
 
 .random_number_text{
-  margin: 30px 0px 0px 10px;
-  font-size: 111px;float: left;
+  margin: 30px 0px 0px 20px;
+  font-size: 111px;
+  float: left;
   font-family: 'Handjet', cursive;
 }
 input,
