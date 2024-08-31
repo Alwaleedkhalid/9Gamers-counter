@@ -6,6 +6,12 @@
 /* 9 Gamers omage png */
 /* https://i.ibb.co/HprWJKV/9-Gamers-logo.png */
 
+
+:root {
+  touch-action: pan-x pan-y;
+  height: 100% 
+}
+
 body {
   margin: 0;
 }
