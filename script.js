@@ -62,6 +62,8 @@ plusBtn.addEventListener("click", () => {
 	count.innerHTML = countNum;
     let update_value = document.getElementById("count").innerHTML;
     console.log(update_value);
+    sessionStorage.setItem("autosave", update_value);
+    console.log("autosave :"+update_value);
 
     if (update_value >= 5) {
         setTimeout(() => { 
