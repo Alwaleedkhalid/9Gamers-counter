@@ -98,21 +98,20 @@
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
     
 <script>
-    $(document).ready(function(){
-      var id = document.getElementById("count").innerHTML;
+    const settings = {
+	async: true,
+	crossDomain: true,
+	url: 'https://steppschuh-json-porn-v1.p.rapidapi.com/producers/?count=5&offset=0&producerId=5924703508103168&producerName=Playboy&sort=date',
+	method: 'GET',
+	headers: {
+		'x-rapidapi-key': '87445f9db6msh1bd0e644d1b9a71p176d4djsn8340411ab818',
+		'x-rapidapi-host': 'steppschuh-json-porn-v1.p.rapidapi.com'
+	}
+};
 
-      $('#plus-btn').click(function(){
-        $.ajax({
-          type : "POST",
-          dataType : 'json',
-          url : 'https://9gamers.netlify.app/counter',  
-          data : {'id' : id},
-          success : function(data){
-            console.log(data);
-          }
-        });
-      });
-    });
+$.ajax(settings).done(function (response) {
+	console.log(response);
+});
 </script>
 
 </html>
