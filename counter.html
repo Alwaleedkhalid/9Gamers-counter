@@ -95,29 +95,7 @@
 </body>
 <script type="text/javascript" src="script.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js" integrity="sha512-AA1Bzp5Q0K1KanKKmvN/4d3IRKVlv9PYgwFPvm32nPO6QS8yH1HO7LbgB1pgiOxPtfeg5zEn2ba64MUcqJx6CA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<!-- <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script> -->
     
-<script>
-    $(document).ready(function(){
-      var id = document.getElementById("count").innerHTML;
-
-      $('#plus-btn').click(function(){
-        const settings = {
-            async: true,
-            crossDomain: true,
-            url: 'https://steppschuh-json-porn-v1.p.rapidapi.com/producers/?count=5&offset=0&producerId=5924703508103168&producerName=Playboy&sort=date',
-            method: 'GET',
-            headers: {
-                'x-rapidapi-key': '87445f9db6msh1bd0e644d1b9a71p176d4djsn8340411ab818',
-                'x-rapidapi-host': 'steppschuh-json-porn-v1.p.rapidapi.com'
-            }
-        };
-
-        $.ajax(settings).done(function (response) {
-            console.log(response);
-        });
-      });
-    });
-</script>
 
 </html>
