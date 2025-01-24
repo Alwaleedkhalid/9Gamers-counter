@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+
+<script>
+    function divideIntoTeams(users) {
+    // Sort users by rating in descending order
+    users.sort((a, b) => b.rating - a.rating);
+
+    // Initialize two empty teams
+    const teamA = [];
+    const teamB = [];
+
+    // Distribute users between teams
+    users.forEach((user, index) => {
+        if (index % 2 === 0) {
+            teamA.push(user);
+        } else {
+            teamB.push(user);
+        }
+    });
+
+    return { teamA, teamB };
+}
+
+// Example usage
+const users = [
+    { name: "Zezo", rating: 1000 },
+    { name: "Sinpaia", rating: 1000 },
+    { name: "Lootfe", rating: 1100 },
+    { name: "Diana", rating: 1200 },
+    { name: "Eve", rating: 1200 },
+    { name: "Frank", rating: 1200 },
+];
+
+const { teamA, teamB } = divideIntoTeams(users);
+
+console.log("Team A:", teamA);
+console.log("Team B:", teamB);
+
+</script>
+</html>
