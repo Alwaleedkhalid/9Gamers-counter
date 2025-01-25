@@ -166,7 +166,7 @@ svg {
 
 .Index_center1 {
   position: absolute;
-  top: 63%;
+  top: 35%;
   left: 16%;
   transform: translate(-50%, -50%);
   align-items: center;
@@ -175,7 +175,7 @@ svg {
 
 .Index_center2 {
   position: absolute;
-  top: 83%;
+  top: 55%;
   left: 16%;
   transform: translate(-50%, -50%);
   align-items: center;
