@@ -123,7 +123,7 @@ svg {
   top: 50%;
   left: 50%;
   width: 350px;
-  height: 350px;
+  height: 500px;
   margin-top: -200px;
   margin-left: -200px;
   border-radius: 2px;
@@ -175,7 +175,7 @@ svg {
 
 .Index_center2 {
   position: absolute;
-  top: 73%;
+  top: 83%;
   left: 16%;
   transform: translate(-50%, -50%);
   align-items: center;
@@ -514,7 +514,7 @@ input.question:invalid ~ input[type="submit"] {
     top: 54%;
     left: 60%;
     width: 350px;
-    height: 350px;
+    height: 550px;
     margin-top: -200px;
     margin-left: -200px;
     border-radius: 2px;
