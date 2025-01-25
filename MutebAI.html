@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Selection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .user-list, .teams {
+            margin: 20px 0;
+        }
+        .teams {
+            display: flex;
+            gap: 20px;
+        }
+        .team {
+            border: 1px solid #ccc;
+            padding: 10px;
+            border-radius: 5px;
+            width: 45%;
+        }
+        .team h3 {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Muteb AI</h1>
+
+    <div class="user-list">
+        <h2>Select Users</h2>
+        <form id="userForm">
+            <!-- Dynamically generated checkboxes will go here -->
+        </form>
+        <button id="createTeamsButton">Create Teams</button>
+    </div>
+
+    <div class="teams">
+        <div class="team" id="teamA">
+            <h3>Team A</h3>
+            <div class="members"></div>
+        </div>
+        <div class="team" id="teamB">
+            <h3>Team B</h3>
+            <div class="members"></div>
+        </div>
+    </div>
+
+    <script>
+        const users = [
+            { name: "Sinpaia", rating: 5 },
+            { name: "Lootfe", rating: 3 },
+            { name: "Zezo", rating: 4 },
+            { name: "WeWe", rating: 3 },
+            { name: "Magico", rating: 2 },
+            { name: "Mn9", rating: 1 },
+            { name: "Anas", rating: 4 },
+            { name: "Koke", rating: 1 },
+            { name: "Aziz", rating: 4 },
+            { name: "MSJ", rating: "FH" }
+        ];
+
+        const userForm = document.getElementById('userForm');
+        const createTeamsButton = document.getElementById('createTeamsButton');
+        const teamADiv = document.querySelector('#teamA .members');
+        const teamBDiv = document.querySelector('#teamB .members');
+
+        // Generate checkboxes for all users
+        users.forEach((user, index) => {
+            const label = document.createElement('label');
+            if(user.name == "MSJ"){
+                label.innerHTML = `
+                <input type="checkbox" name="users" value="${index}" disabled> ${user.name} (Rating: ${user.rating})<br>`
+            }else{
+            label.innerHTML = `
+                <input type="checkbox" name="users" value="${index}"> ${user.name} (Rating: ${user.rating})<br>
+            `;
+        }
+            userForm.appendChild(label);
+        });
+
+        // Weighted random selection for team creation
+        function createTeams(selectedUsers) {
+            const totalRating = selectedUsers.reduce((sum, user) => sum + user.rating, 0);
+            const probabilities = selectedUsers.map(user => user.rating / totalRating);
+
+            const pickRandom = (users, probabilities) => {
+                const randomValue = Math.random();
+                let cumulative = 0;
+
+                for (let i = 0; i < users.length; i++) {
+                    cumulative += probabilities[i];
+                    if (randomValue <= cumulative) {
+                        return i;
+                    }
+                }
+            };
+
+            const teamA = [];
+            const teamB = [];
+            const selectedIndices = new Set();
+
+            while (teamA.length + teamB.length < selectedUsers.length) {
+                const index = pickRandom(selectedUsers, probabilities);
+                if (!selectedIndices.has(index)) {
+                    selectedIndices.add(index);
+                    if (teamA.length <= teamB.length) {
+                        teamA.push(selectedUsers[index]);
+                    } else {
+                        teamB.push(selectedUsers[index]);
+                    }
+                }
+            }
+
+            return { teamA, teamB };
+        }
+
+        // Handle team creation
+        createTeamsButton.addEventListener('click', () => {
+            const selectedCheckboxes = Array.from(document.querySelectorAll('input[name="users"]:checked'));
+            const selectedCount = selectedCheckboxes.length;
+
+            // Validate that exactly 4, 6, or 8 players are selected
+            if (![4, 6, 8].includes(selectedCount)) {
+                alert('Please select exactly 4, 6, or 8 players!');
+                return;
+            }
+
+            const selectedUsers = selectedCheckboxes.map(checkbox => users[checkbox.value]);
+            const { teamA, teamB } = createTeams(selectedUsers);
+
+            // Display teams
+            teamADiv.innerHTML = '';
+            teamBDiv.innerHTML = '';
+
+            teamA.forEach(user => {
+                teamADiv.innerHTML += `<p>${user.name} (Rating: ${user.rating})</p>`;
+            });
+
+            teamB.forEach(user => {
+                teamBDiv.innerHTML += `<p>${user.name} (Rating: ${user.rating})</p>`;
+            });
+        });
+    </script>
+</body>
+</html>
