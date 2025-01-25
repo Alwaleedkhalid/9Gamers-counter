@@ -6,7 +6,9 @@
     <title>Document</title>
 </head>
 <body>
-    
+    <div id="teamA"></div>
+    <hr>
+    <div id="teamB"></div>
 </body>
 
 <script>
@@ -32,18 +34,38 @@
 
 // Example usage
 const users = [
-    { name: "Zezo", rating: 1000 },
-    { name: "Sinpaia", rating: 1000 },
+    { name: "Zezo", rating: 1200 },
+    { name: "Sinpaia", rating: 1200 },
     { name: "Lootfe", rating: 1100 },
-    { name: "Diana", rating: 1200 },
-    { name: "Eve", rating: 1200 },
-    { name: "Frank", rating: 1200 },
+    { name: "ًWeWe", rating: 1000 },
+    { name: "Magico", rating: 1000 },
+    { name: "Mn9", rating: 1000 },
 ];
 
 const { teamA, teamB } = divideIntoTeams(users);
 
 console.log("Team A:", teamA);
 console.log("Team B:", teamB);
+
+let itemAteam = "";
+let itemBteam = "";
+teamA.forEach(items => {    
+    // itemAteam += 
+    //         `<p>               
+    //             ${items.name}
+    //         </p>`;
+});
+
+teamB.forEach(items => {    
+    // itemBteam += 
+    //         `<p>               
+    //             ${items.name}
+    //         </p>`;
+});
+
+
+document.getElementById("teamA").innerHTML = itemAteam;
+document.getElementById("teamB").innerHTML = itemBteam;
 
 </script>
 </html>
