@@ -120,22 +120,24 @@
             userForm.appendChild(label);
         });
 
-        // Weighted random selection for team creation
-        function createTeams(selectedUsers) {
-            const totalRating = selectedUsers.reduce((sum, user) => sum + user.rating, 0);
-            const probabilities = selectedUsers.map(user => user.rating / totalRating);
+function createTeams(selectedUsers) {
+    // Sort users by their ratings in descending order
+    const sortedUsers = [...selectedUsers].sort((a, b) => b.rating - a.rating);
 
-            const pickRandom = (users, probabilities) => {
-                const randomValue = Math.random();
-                let cumulative = 0;
+    const teamA = [];
+    const teamB = [];
 
-                for (let i = 0; i < users.length; i++) {
-                    cumulative += probabilities[i];
-                    if (randomValue <= cumulative) {
-                        return i;
-                    }
-                }
-            };
+    // Alternate adding users to Team A and Team B, ensuring equal distribution of same ratings
+    sortedUsers.forEach((user, index) => {
+        if (teamA.length <= teamB.length) {
+            teamA.push(user);
+        } else {
+            teamB.push(user);
+        }
+    });
+
+    return { teamA, teamB };
+}};
 
             const teamA = [];
             const teamB = [];
