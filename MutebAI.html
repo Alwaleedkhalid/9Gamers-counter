@@ -125,6 +125,7 @@
             const totalRating = selectedUsers.reduce((sum, user) => sum + user.rating, 0);
             const probabilities = selectedUsers.map(user => user.rating / totalRating);
 
+            console.log("test"+probabilities);
             const pickRandom = (users, probabilities) => {
                 const randomValue = Math.random();
                 let cumulative = 0;
