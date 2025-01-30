@@ -170,7 +170,7 @@
         if (!selectedIndices.has(index)) {
             const user = selectedUsers[index];
             if (teamARating <= teamBRating) {
-                if (teamARating + user.rating <= teamARating || teamB.length >= selectedUsers.length / 2) {
+                if (teamARating + user.rating <= 2 || teamB.length >= selectedUsers.length / 2) {
                     teamA.push(user);
                     teamARating += user.rating;
                 } else {
@@ -178,7 +178,7 @@
                     teamBRating += user.rating;
                 }
             } else {
-                if (teamBRating + user.rating <= teamBRating || teamA.length >= selectedUsers.length / 2) {
+                if (teamBRating + user.rating <= 2 || teamA.length >= selectedUsers.length / 2) {
                     teamB.push(user);
                     teamBRating += user.rating;
                 } else {
