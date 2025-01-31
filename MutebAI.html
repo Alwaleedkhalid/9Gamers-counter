@@ -238,6 +238,21 @@
     0 0 200px #f40303;
   /* -webkit-box-reflect:below 1px linear-gradient(transparent, #0005); */
 }
+.team_a_sorting_style{
+    color: red;
+    background-color: #e0e0e0;
+    padding: 10px;
+    margin: 1rem;
+    border-radius: 20px;
+}
+
+.team_b_sorting_style{
+    color: black;
+    background-color: #e0e0e0;
+    padding: 10px;
+    margin: 1rem;
+    border-radius: 20px;
+}
 
 
         
@@ -290,11 +305,11 @@
 
     <div class="teams">
         <div class="team" id="teamA">
-            <h3>Team A</h3>
+            <h3></h3>
             <div class="members"></div>
         </div>
         <div class="team" id="teamB">
-            <h3>Team B</h3>
+            <h3></h3>
             <div class="members"></div>
         </div>
     </div>
@@ -431,11 +446,11 @@
             teamBDiv.innerHTML = '';
 
             teamA.forEach(user => {
-                teamADiv.innerHTML += `<p>${user.name} (Rating: ${user.rating})</p>`;
+                teamADiv.innerHTML += `<p class="team_a_sorting_style">${user.name}</p>`;
             });
 
             teamB.forEach(user => {
-                teamBDiv.innerHTML += `<p>${user.name} (Rating: ${user.rating})</p>`;
+                teamBDiv.innerHTML += `<p class="team_b_sorting_style">${user.name}</p>`;
             });
         });
     </script>
@@ -447,3 +462,4 @@
 </body>
 
 </html>
+
