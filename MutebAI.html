@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Team Selection</title>
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"> -->
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -47,9 +48,194 @@
             margin: 17px 27px 0px 0px;
         }
 
-        svg {
+        /* svg {
             margin: -47px 0px 0px -20px;
-        }
+        } */
+
+     
+
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 600px;
+    user-select: none;
+}
+
+.checkbox-group > * {
+    margin: .5rem 0.5rem;
+}
+
+.checkbox-group-legend {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #9c9c9c;
+    text-align: center;
+    line-height: 1.125;
+    margin-bottom: 1.25rem;
+}
+
+.checkbox-input {
+    clip: rect(0 0 0 0);
+    clip-path: inset(100%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+.checkbox-input:checked + .checkbox-tile {
+    border-color: #f40303 !important;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    color: #f40303;
+}
+
+.checkbox-input:checked + .checkbox-tile:before {
+    transform: scale(1);
+    opacity: 1;
+    background-color: #f40303;
+    border-color: #f40303;
+}
+
+.checkbox-input:checked + .checkbox-tile .checkbox-icon,
+.checkbox-input:checked + .checkbox-tile .checkbox-label {
+    color: #f40303;
+}
+
+.checkbox-input:checked > .checkbox-label{
+    color: red;
+}
+
+.checkbox-input:focus + .checkbox-tile {
+    border-color: #f40303;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1), 0 0 0 4px #cfcccc;
+}
+
+.checkbox-input:focus + .checkbox-tile:before {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.checkbox-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 7rem;
+    min-height: 7rem;
+    border-radius: 0.5rem;
+    border: 2px solid #b5bfd9;
+    background-color: #fff;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    transition: 0.15s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.checkbox-tile-disabled {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 7rem;
+    min-height: 7rem;
+    border-radius: 0.5rem;
+    border: 2px solid #b5bfd9;
+    background-color: #e0e0e0;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    transition: 0.15s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.checkbox-tile:before {
+    content: "";
+    position: absolute;
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid #bebfc2;
+    background-color: #fff;
+    border-radius: 50%;
+    top: 0.25rem;
+    left: 0.25rem;
+    opacity: 0;
+    transform: scale(0);
+    transition: 0.25s ease;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192' fill='%23FFFFFF' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' fill='none'%3E%3C/rect%3E%3Cpolyline points='216 72.005 104 184 48 128.005' fill='none' stroke='%23FFFFFF' stroke-linecap='round' stroke-linejoin='round' stroke-width='32'%3E%3C/polyline%3E%3C/svg%3E");
+    background-size: 12px;
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+}
+
+.checkbox-tile:hover {
+    border-color: #f40303;
+}
+
+.checkbox-tile:hover:before {
+    transform: scale(1);
+    opacity: 1;
+}
+
+
+.checkbox-icon {
+    transition: .375s ease;
+    color: #494949;
+}
+
+.checkbox-icon svg {
+    width: 3rem;
+    height: 3rem;
+}
+
+.checkbox-label {
+    color: #707070;
+    transition: .375s ease;
+    text-align: center;
+}
+
+.serv{
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  justify-content: center;
+  padding-left: 0;
+}
+
+.serv > div {
+  flex: 0 0 25.3333%;
+  margin: 2px;
+}
+
+.r_button {
+  padding: 25px 30px;
+  background-color: #050801;
+  color: #f40303;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  letter-spacing: 1px;
+  overflow: hidden;
+  font-family: "Handjet", cursive;
+  transition: 0.5s;
+  cursor: pointer;
+  margin: 3rem 0rem 2rem 8rem;
+}
+
+.r_button:hover {
+  background: #f40303;
+  color: #050801;
+  box-shadow: 0 0 5px #f40303, 0 0 25px #f40303, 0 0 50px #f40303,
+    0 0 200px #f40303;
+  /* -webkit-box-reflect:below 1px linear-gradient(transparent, #0005); */
+}
+
+
+        
     </style>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
@@ -91,10 +277,10 @@
 
     <div class="user-list">
         <!-- <h2>Select Users</h2> -->
-        <form id="userForm" style="margin: 22px;">
+        <form id="userForm" style="margin: 22px;" class="serv">
             <!-- Dynamically generated checkboxes will go here -->
         </form>
-        <button id="createTeamsButton">Create Teams</button>
+        <button id="createTeamsButton" class="r_button">Create Teams</button>
     </div>
 
     <div class="teams">
@@ -110,16 +296,21 @@
 
     <script>
         const users = [
-            { name: "Sinpaia", rating: 4 },
-            { name: "Lootfe", rating: 3 },
-            { name: "Zezo", rating: 4 },
-            { name: "WeWe", rating: 3 },
-            { name: "Magico", rating: 5 },
-            { name: "Mn9", rating: 3 },
-            { name: "Anas", rating: 3 },
-            { name: "Koke", rating: 1 },
-            { name: "Aziz", rating: 2 },
-            { name: "MSJ", rating: "FH" }
+            { name: "Lootfe", rating: 3, svg: "" },
+            { name: "Sinpaia", rating: 4, svg: "" },
+            { name: "Zezo", rating: 4, svg: "" },
+            { name: "Magico", rating: 5, svg: "" },
+            { name: "WeWe", rating: 3, svg: `<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" fill="currentColor" viewBox="0 0 256 256">
+                                        <rect width="256" height="256" fill="none"></rect>
+                                    <polygon points="72 40 184 40 240 104 128 224 16 104 72 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="12"></polygon>
+                                    <polygon points="177.091 104 128 224 78.909 104 128 40 177.091 104" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="12"></polygon>
+                                    <line x1="16" y1="104" x2="240" y2="104" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="12"></line>
+                                </svg>` },
+            { name: "Mn9", rating: 3, svg: "" },
+            { name: "Anas", rating: 3, svg: "" },
+            { name: "Koke", rating: 1, svg: "" },
+            { name: "Aziz", rating: 2, svg: "" },
+            { name: "MSJ", rating: "FH", svg: "" }
         ];
 
         const userForm = document.getElementById('userForm');
@@ -129,69 +320,85 @@
 
         // Generate checkboxes for all users
         users.forEach((user, index) => {
-            const label = document.createElement('label');
+            const label = document.createElement('div');
+            // label.setAttribute("class", "");
 
+            // <input type="checkbox" class="check_box_input" name="users" value="${index}"> ${user.name} (Rating: ${user.rating})<br>
 
             if (user.name == "MSJ") {
                 label.innerHTML = `
-                <input type="checkbox" name="users" value="${index}" disabled> ${user.name} (Rating: ${user.rating})<br>`
+                <div class="checkbox">
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" class="checkbox-input" name="users" value="FH" disabled>
+                        <span class="checkbox-tile-disabled">
+                            <span class="checkbox-icon">
+                                ${user.svg}
+                            </span>
+                            <span class="checkbox-label">${user.name}</span>
+                            <span class="checkbox-label">${user.rating}</span>
+                        </span>
+                    </label>
+                </div>
+                `
             } else {
                 label.innerHTML = `
-                <input type="checkbox" name="users" value="${index}"> ${user.name} (Rating: ${user.rating})<br>
+                <div class="checkbox">
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" class="checkbox-input" name="users" value="${index}">
+                        <span class="checkbox-tile">
+                            <span class="checkbox-icon">
+                                ${user.svg}
+                            </span>
+                            <span class="checkbox-label">${user.name} </span>
+                            <span class="checkbox-label">${user.rating}</span>
+                        </span>
+                    </label>
+                </div>
             `;
             }
             userForm.appendChild(label);
         });
 
+        
         function createTeams(selectedUsers) {
-    const totalRating = selectedUsers.reduce((sum, user) => sum + user.rating, 0);
-    const probabilities = selectedUsers.map(user => user.rating / totalRating);
-
-    const pickRandom = (users, probabilities) => {
-        const randomValue = Math.random();
-        let cumulative = 0;
-
-        for (let i = 0; i < users.length; i++) {
-            cumulative += probabilities[i];
-            if (randomValue <= cumulative) {
-                return i;
-            }
-        }
-    };
+    // Sort users by rating (highest first) for better balance
+    const sortedUsers = [...selectedUsers].sort((a, b) => b.rating - a.rating);
 
     const teamA = [];
     const teamB = [];
     let teamARating = 0;
     let teamBRating = 0;
-    const selectedIndices = new Set();
 
-    while (teamA.length + teamB.length < selectedUsers.length) {
-        const index = pickRandom(selectedUsers, probabilities);
-        if (!selectedIndices.has(index)) {
-            const user = selectedUsers[index];
-            if (teamARating <= teamBRating) {
-                if (teamARating + user.rating <= 2 || teamB.length >= selectedUsers.length / 2) {
-                    teamA.push(user);
-                    teamARating += user.rating;
-                } else {
-                    teamB.push(user);
-                    teamBRating += user.rating;
-                }
+    for (let i = 0; i < sortedUsers.length; i++) {
+        // 30% chance to randomly swap team selection
+        const randomSwap = Math.random() < 0.3;
+
+        if (teamA.length < teamB.length) {
+            teamA.push(sortedUsers[i]);
+            teamARating += sortedUsers[i].rating;
+        } else if (teamB.length < teamA.length) {
+            teamB.push(sortedUsers[i]);
+            teamBRating += sortedUsers[i].rating;
+        } else {
+            // Normally assign based on rating balance, but apply randomness
+            if ((teamARating <= teamBRating && !randomSwap) || (teamARating > teamBRating && randomSwap)) {
+                teamA.push(sortedUsers[i]);
+                teamARating += sortedUsers[i].rating;
             } else {
-                if (teamBRating + user.rating <= 2 || teamA.length >= selectedUsers.length / 2) {
-                    teamB.push(user);
-                    teamBRating += user.rating;
-                } else {
-                    teamA.push(user);
-                    teamARating += user.rating;
-                }
+                teamB.push(sortedUsers[i]);
+                teamBRating += sortedUsers[i].rating;
             }
-            selectedIndices.add(index);
         }
     }
 
-    return { teamA, teamB };
+    return { teamA, teamB, teamARating, teamBRating };
 }
+
+
+
+
+
+
 
 
 
@@ -230,6 +437,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js"
         integrity="sha512-AA1Bzp5Q0K1KanKKmvN/4d3IRKVlv9PYgwFPvm32nPO6QS8yH1HO7LbgB1pgiOxPtfeg5zEn2ba64MUcqJx6CA=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 
 </body>
 
