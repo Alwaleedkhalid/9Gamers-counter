@@ -13,7 +13,30 @@
 
 <body>
 
-<form name="contact" action="/thank-you.html" method="POST" data-netlify="true">
+
+<div class="container text-center">
+
+
+  <form name="contact" action="/thank-you.html" method="POST" data-netlify="true">
+  <div class="row">
+
+  <div class="col-6"> 
+    <input type="text" name="fristName" class="form-control" placeholder="First name" aria-label="First name">
+  </div>
+  <div class="col-6">
+    <input type="text" name="lastName" class="form-control" placeholder="Last name" aria-label="Last name">
+  </div>
+   <div class="col-12">
+    <input type="email" name="email" class="form-control" placeholder="Last name" aria-label="Last name">
+  </div>
+   <div class="col-12">
+    <textarea name="message"  class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+  </div>
+
+  <div class="col-3">
+    <button type="submit" class="btn btn-primary">Send</button> 
+  </div>
+<!-- <form name="contact" action="/thank-you.html" method="POST" data-netlify="true">
   <p>
     <label>Your Name: <input type="text" name="name" /></label>
   </p>
@@ -32,7 +55,12 @@
   <p>
     <button type="submit">Send</button>
   </p>
+</form> -->
+</div>
 </form>
+
+</div>
+
 </body>
 
 <script>
