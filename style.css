@@ -3,9 +3,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Handjet&display=swap");
 
-@import url('https://fonts.googleapis.com/css2?family=Handjet&family=Oi&display=swap');
-
-
 /* 9 Gamers omage png */
 /* https://i.ibb.co/HprWJKV/9-Gamers-logo.png */
 
@@ -53,8 +50,7 @@ body {
 }
 
 .index_text {
-  /* font-family:  "Handjet", cursive; */
-  font-family: "Oi", serif;
+  font-family:  "Handjet", cursive;
   background-color: white;
   color: black;
   font-size: 24px;
@@ -77,8 +73,7 @@ a:-webkit-any-link {
 p {
   text-align: right;
   color: black;
-  /* font-family:  "Handjet", cursive;  */
-  font-family: "Oi", serif;
+  font-family:  "Handjet", cursive; 
   /* margin: 17px 27px 0px 0px; */
   margin: 30px 0px 0px 0px;
   align-items: center;
@@ -101,8 +96,7 @@ svg {
   /* background: #f7f4f4; */
   background: none;
   color: #333;
-  /* font-family: "Open Sans", Helvetica, sans-serif; */
-  font-family: "Oi", serif;
+  font-family: "Open Sans", Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -120,8 +114,7 @@ svg {
   /* background: #f7f4f4; */
   background: none;
   color: #333;
-  /* font-family: "Open Sans", Helvetica, sans-serif; */
-  font-family: "Oi", serif;
+  font-family: "Open Sans", Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -139,8 +132,7 @@ svg {
   /* background: #f7f4f4; */
   background: none;
   color: #333;
-  /* font-family: "Open Sans", Helvetica, sans-serif; */
-  font-family: "Oi", serif;
+  font-family: "Open Sans", Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -283,8 +275,7 @@ h1 {
 }
 
 .button {
-  /* font-family: sans-serif; */
-  font-family: "Oi", serif;
+  font-family: sans-serif;
   font-size: 2em;
 }
 
@@ -311,8 +302,7 @@ button:hover {
 }
 
 .button1 {
-  /* font-family: sans-serif; */
-  font-family: "Oi", serif;
+  font-family: sans-serif;
   font-size: 2em;
 }
 
@@ -327,8 +317,7 @@ button {
 /* alert themeing */
 
 .swal-text {
-  /* font-family: "Open Sans", Helvetica, sans-serif; */
-  font-family: "Oi", serif;
+  font-family: "Open Sans", Helvetica, sans-serif;
   font-size: 1.5rem;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -351,22 +340,19 @@ hr {
   position: absolute;
   left: 38%;
   top: 22%;
-  /* font-family: "Handjet", cursive; */
-  font-family: "Oi", serif;
+  font-family: "Handjet", cursive;
 }
 
 .random_number_text{
   margin: 30px 0px 0px 20px;
   font-size: 111px;
   float: left;
-  /* font-family: 'Handjet', cursive; */
-  font-family: "Oi", serif;
+  font-family: 'Handjet', cursive;
 }
 input,
 .span_counter,
 label {
-  /* font-family: "Handjet", cursive; */
-  font-family: "Oi", serif;
+  font-family: "Handjet", cursive;
   display: block;
   margin: 10px;
   padding: 5px;
@@ -383,8 +369,7 @@ label {
   border-radius: 5px;
   letter-spacing: 1px;
   overflow: hidden;
-  /* font-family: "Handjet", cursive; */
-  font-family: "Oi", serif;
+  font-family: "Handjet", cursive;
   transition: 0.5s;
   cursor: pointer;
   margin: 4rem 2rem 2rem -3rem;
@@ -519,8 +504,7 @@ input.question:invalid ~ input[type="submit"] {
     /* background: #f7f4f4; */
     background: none;
     color: #333;
-    /* font-family: "Open Sans", Helvetica, sans-serif; */
-    font-family: "Oi", serif;
+    font-family: "Open Sans", Helvetica, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -539,8 +523,7 @@ input.question:invalid ~ input[type="submit"] {
     /* background: #f7f4f4; */
     background: none;
     color: #333;
-    /* font-family: "Open Sans", Helvetica, sans-serif; */
-    font-family: "Oi", serif;
+    font-family: "Open Sans", Helvetica, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -584,8 +567,7 @@ input.question:invalid ~ input[type="submit"] {
     /* background: #f7f4f4; */
     background: none;
     color: #333;
-    /* font-family: "Open Sans", Helvetica, sans-serif; */
-    font-family: "Oi", serif;
+    font-family: "Open Sans", Helvetica, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
