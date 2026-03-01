@@ -1,4 +1,4 @@
-<!-- <!DOCTYPE html> -->
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -7,13 +7,65 @@
     <title>تيييم باطيييل</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" integrity="sha512-c42qTSw/wPZ3/5LBzD+Bw5f7bSF2oxou6wEb+I/lqeaKV5FDIfMvvRp772y4jcJLKuGUOpbJMdg/BTl50fJYAw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <style>
+        /* Live sync indicator */
+        .sync-badge {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0,0,0,0.75);
+            border: 1px solid #333;
+            border-radius: 20px;
+            padding: 6px 14px;
+            font-family: monospace;
+            font-size: 12px;
+            color: #aaa;
+            z-index: 999;
+            backdrop-filter: blur(6px);
+            transition: all 0.3s;
+        }
+        .sync-badge.connected { border-color: #22c55e; color: #22c55e; }
+        .sync-badge.disconnected { border-color: #ef4444; color: #ef4444; }
+        .sync-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+        .sync-badge.connected .sync-dot {
+            animation: pulse-dot 1.5s ease infinite;
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.7); }
+        }
+
+        /* Score flash animation when updated by another player */
+        .remote-update {
+            animation: flashUpdate 0.5s ease;
+        }
+        @keyframes flashUpdate {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); color: #00e5ff; }
+            100% { transform: scale(1); }
+        }
+    </style>
 </head>
 <body>
+
+    <!-- Live sync badge -->
+    <div class="sync-badge disconnected" id="sync-badge">
+        <div class="sync-dot"></div>
+        <span id="sync-label">Connecting...</span>
+    </div>
+
     <div class="flex-container">
         <a href="../index.html">
             <svg xmlns="http://www.w3.org/2000/svg" version="1.0" width="150" height="150" viewBox="0 0 2880.000000 1618.000000" preserveAspectRatio="xMidYMid meet">
-                <metadata>
-                </metadata>
                 <g transform="translate(0.000000,1618.000000) scale(0.100000,-0.100000)" fill="#000000" stroke="none">
                 <path fill="#b90303" d="M14328 9508 c-172 -12 -384 -83 -553 -182 -409 -242 -766 -719 -939 -1254 -84 -259 -84 -417 -1 -597 62 -135 166 -248 301 -326 l59 -34 1240 0 1240 0 59 34 c135 78 239 191 301 326 83 180 83 338 -1 597 -99 307 -257 593 -462 838 -358 429 -784 633 -1244 598z m357 -322 c373 -109 698 -418 942 -896 74 -145 155 -371 173 -483 18 -114 -17 -232 -90 -302 l-27 -26 -57 80 c-101 144 -283 267 -520 350 -321 113 -825 130 -1201 41 -280 -66 -542 -221 -661 -390 l-57 -81 -27 26 c-73 70 -108 188 -90 302 18 112 99 338 173 483 236 462 555 773 906 884 123 39 172 45 316 41 103 -2 149 -9 220 -29z m75 -1491 c218 -33 445 -127 556 -230 l59 -54 -940 0 -940 0 59 54 c72 67 240 153 371 190 86 25 232 50 340 59 94 7 400 -4 495 -19z"/>
                 <path d="M13925 8900 c-11 -4 -32 -21 -47 -36 -22 -24 -39 -79 -106 -342 -80 -311 -80 -313 -59 -321 34 -13 258 -64 262 -60 1 2 22 76 45 164 23 88 44 162 46 164 3 3 71 -61 152 -141 120 -120 154 -148 184 -153 74 -14 94 -2 250 153 81 80 149 144 152 141 2 -2 23 -76 46 -164 23 -88 44 -162 45 -164 4 -4 228 47 262 60 21 8 21 10 -59 321 -74 293 -82 315 -113 347 -40 41 -112 53 -161 28 -16 -9 -108 -95 -204 -191 -96 -97 -179 -176 -185 -176 -6 0 -89 79 -185 176 -96 96 -187 182 -202 190 -29 15 -91 18 -123 4z"/>
@@ -26,26 +78,25 @@
                 </g>
             </svg>
         </a>
-            <p class="header_title">تيم باطيييل</p>
+        <p class="header_title">تيم باطيييل</p>
     </div>
+
     <div class="frame">
         <!-- yellow -->
         <div class="center container animate__animated animate__bounceInLeft">
-              <div class="button y_button col col-1">
-                  <button id="minus-btn" class="y_button">-</button>
-              </div>
-              <div class="number col col-2">
-                  <h1 id="count">0</h1>
-              </div>
-              <div class="button  col col-1">
-                  <button id="plus-btn" class="y_button">+</button>
+            <div class="button y_button col col-1">
+                <button id="minus-btn" class="y_button">-</button>
             </div>
-            
-          </div>
+            <div class="number col col-2">
+                <h1 id="count">0</h1>
+            </div>
+            <div class="button col col-1">
+                <button id="plus-btn" class="y_button">+</button>
+            </div>
+        </div>
 
-          <!-- blue -->
-
-          <div class="center1 container1 animate__animated animate__bounceInRight">
+        <!-- blue -->
+        <div class="center1 container1 animate__animated animate__bounceInRight">
             <div class="button1 col col-1">
                 <button id="minus-btn2" class="b_button">-</button>
             </div>
@@ -54,17 +105,12 @@
             </div>
             <div class="button1 col col-1">
                 <button id="plus-btn2" class="b_button">+</button>
-          </div>
-          
+            </div>
         </div>
+    </div>
 
-       
-          
-      </div>  
-      
-      <div class="frame2">
-           
-           <div class="center container2 animate__animated animate__bounceInRight">
+    <div class="frame2">
+        <div class="center container2 animate__animated animate__bounceInRight">
             <div class="button1 col col-1">
                 <button id="minus-btn3" class="b_button2">-</button>
             </div>
@@ -73,11 +119,9 @@
             </div>
             <div class="button1 col col-1">
                 <button id="plus-btn3" class="b_button2">+</button>
-          </div>
-          
+            </div>
         </div>
-    
-        
+
         <div class="center1 container3 animate__animated animate__bounceInRight">
             <div class="button1 col col-1">
                 <button id="minus-btn4" class="b_button3 red_button">-</button>
@@ -87,15 +131,143 @@
             </div>
             <div class="button1 col col-1">
                 <button id="plus-btn4" class="b_button3 red_button">+</button>
-          </div>
-          
+            </div>
         </div>
-       </div>
-    
-</body>
-<script type="text/javascript" src="script.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js" integrity="sha512-AA1Bzp5Q0K1KanKKmvN/4d3IRKVlv9PYgwFPvm32nPO6QS8yH1HO7LbgB1pgiOxPtfeg5zEn2ba64MUcqJx6CA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<!-- <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script> -->
-    
+    </div>
 
+    <!-- SweetAlert -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/2.1.2/sweetalert.min.js" integrity="sha512-AA1Bzp5Q0K1KanKKmvN/4d3IRKVlv9PYgwFPvm32nPO6QS8yH1HO7LbgB1pgiOxPtfeg5zEn2ba64MUcqJx6CA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getDatabase, ref, set, onValue, get, onDisconnect } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+        // =============================
+        // FIREBASE CONFIG
+        // =============================
+        const firebaseConfig = {
+            apiKey: "AIzaSyD6pSrPnmrceoA7Eduv5l9lODQyhEbnyiU",
+            authDomain: "gamers-f07f7.firebaseapp.com",
+            databaseURL: "https://gamers-f07f7-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "gamers-f07f7",
+            storageBucket: "gamers-f07f7.firebasestorage.app",
+            messagingSenderId: "12980070267",
+            appId: "1:12980070267:web:dc4c8432af0fe45640bfde"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const scoresRef = ref(db, 'counter/scores');
+        const connectedRef = ref(db, '.info/connected');
+
+        // =============================
+        // CONFIG
+        // =============================
+        const WIN_SCORE = 5;
+
+        const teams = [
+            { id: 1, icon: "https://ssb.wiki.gallery/images/b/be/ROBHeadSSBUWebsite.png" },
+            { id: 2, icon: "https://ssb.wiki.gallery/images/1/1e/HeroHeadSSBUWebsite.png" },
+            { id: 3, icon: "https://ssb.wiki.gallery/images/1/1d/Little_Mac_Palette_%28SSBU%29.png" },
+            { id: 4, icon: "https://ssb.wiki.gallery/images/e/e3/IncineroarHeadSSBUWebsite.png" },
+        ];
+
+        // Local scores — synced FROM firebase
+        let scores = { 1: 0, 2: 0, 3: 0, 4: 0 };
+        let winnerDeclared = false;
+
+        // =============================
+        // CONNECTION STATUS
+        // =============================
+        const badge = document.getElementById('sync-badge');
+        const syncLabel = document.getElementById('sync-label');
+
+        onValue(connectedRef, (snap) => {
+            if (snap.val() === true) {
+                badge.className = 'sync-badge connected';
+                syncLabel.textContent = 'Live';
+            } else {
+                badge.className = 'sync-badge disconnected';
+                syncLabel.textContent = 'Offline';
+            }
+        });
+
+        // =============================
+        // LISTEN TO FIREBASE (real-time)
+        // =============================
+        onValue(scoresRef, (snapshot) => {
+            const data = snapshot.val();
+            if (!data) return;
+
+            teams.forEach((team) => {
+                const newScore = data[team.id] ?? 0;
+                const countEl = getCountEl(team.id);
+
+                // Flash if score changed from another device
+                if (newScore !== scores[team.id]) {
+                    countEl.classList.remove('remote-update');
+                    void countEl.offsetWidth; // force reflow
+                    countEl.classList.add('remote-update');
+                }
+
+                scores[team.id] = newScore;
+                countEl.textContent = newScore;
+
+                // Check winner
+                if (newScore >= WIN_SCORE && !winnerDeclared) {
+                    winnerDeclared = true;
+                    setTimeout(() => {
+                        swal("Winners!", {
+                            icon: team.icon,
+                            button: false,
+                        });
+                        resetAllScores();
+                    }, 100);
+                }
+            });
+
+            // Reset winner flag if all scores are 0
+            const allZero = teams.every(t => (data[t.id] ?? 0) === 0);
+            if (allZero) winnerDeclared = false;
+        });
+
+        // =============================
+        // BUTTON LISTENERS
+        // =============================
+        teams.forEach((team) => {
+            const minusBtn = document.getElementById(`minus-btn${team.id === 1 ? "" : team.id}`);
+            const plusBtn = document.getElementById(`plus-btn${team.id === 1 ? "" : team.id}`);
+
+            minusBtn.addEventListener("click", () => changeScore(team.id, -1));
+            plusBtn.addEventListener("click", () => changeScore(team.id, 1));
+        });
+
+        // =============================
+        // SCORE FUNCTIONS
+        // =============================
+        function changeScore(teamId, delta) {
+            const newScore = Math.max(0, scores[teamId] + delta);
+
+            if (scores[teamId] === 0 && delta === -1) {
+                swal("Invalid Value!", { icon: "error", button: false });
+                return;
+            }
+
+            // Write to Firebase — all other clients will hear it via onValue
+            const updatedScores = { ...scores, [teamId]: newScore };
+            set(scoresRef, updatedScores);
+        }
+
+        function resetAllScores() {
+            set(scoresRef, { 1: 0, 2: 0, 3: 0, 4: 0 });
+        }
+
+        function getCountEl(teamId) {
+            return document.getElementById(`count${teamId === 1 ? "" : teamId}`);
+        }
+
+    </script>
+
+</body>
 </html>
