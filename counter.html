@@ -12,7 +12,7 @@
         /* ── Connection Badge ── */
         .sync-badge {
             position: fixed;
-            top: 48px;
+            top: 12px;
             right: 12px;
             display: flex;
             align-items: center;
@@ -306,6 +306,40 @@
                 letter-spacing: 1px;
             `;
             document.body.appendChild(viewerBadge);
+
+            // Hidden admin link — bottom right
+            const adminLink = document.createElement('a');
+            adminLink.href = '?admin=true';
+            adminLink.innerHTML = '⚙';
+            adminLink.title = 'Admin';
+            adminLink.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                width: 32px;
+                height: 32px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: transparent;
+                border: none;
+                border-radius: 50%;
+                font-size: 18px;
+                color: rgba(255,255,255,0.08);
+                text-decoration: none;
+                z-index: 999;
+                transition: color 0.3s, background 0.3s;
+                cursor: pointer;
+            `;
+            adminLink.addEventListener('mouseenter', () => {
+                adminLink.style.color = 'rgba(255,255,255,0.5)';
+                adminLink.style.background = 'rgba(255,255,255,0.07)';
+            });
+            adminLink.addEventListener('mouseleave', () => {
+                adminLink.style.color = 'rgba(255,255,255,0.08)';
+                adminLink.style.background = 'transparent';
+            });
+            document.body.appendChild(adminLink);
         }
 
         // =============================
