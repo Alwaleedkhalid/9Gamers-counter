@@ -12,7 +12,7 @@
         /* ── Connection Badge ── */
         .sync-badge {
             position: fixed;
-            top: 48px;
+            top: 12px;
             right: 12px;
             display: flex;
             align-items: center;
@@ -276,15 +276,50 @@
         });
 
         // =============================
-        // BUTTON LISTENERS
+        // ADMIN vs VIEWER MODE
         // =============================
-        teams.forEach((team) => {
-            const minusBtn = document.getElementById(`minus-btn${team.id === 1 ? "" : team.id}`);
-            const plusBtn = document.getElementById(`plus-btn${team.id === 1 ? "" : team.id}`);
+        const isAdmin = new URLSearchParams(window.location.search).get('admin') === 'muteb';
 
-            minusBtn.addEventListener("click", () => changeScore(team.id, -1));
-            plusBtn.addEventListener("click", () => changeScore(team.id, 1));
-        });
+        if (!isAdmin) {
+            // Hide all score buttons for viewers
+            document.querySelectorAll('#minus-btn, #plus-btn, #minus-btn2, #plus-btn2, #minus-btn3, #plus-btn3, #minus-btn4, #plus-btn4').forEach(btn => {
+                btn.style.display = 'none';
+            });
+
+            // Show viewer badge
+            const viewerBadge = document.createElement('div');
+            viewerBadge.innerHTML = '👁 Viewer Mode';
+            viewerBadge.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: rgba(0,0,0,0.7);
+                border: 1px solid #555;
+                border-radius: 20px;
+                padding: 6px 16px;
+                font-family: monospace;
+                font-size: 12px;
+                color: #aaa;
+                z-index: 999;
+                backdrop-filter: blur(6px);
+                letter-spacing: 1px;
+            `;
+            document.body.appendChild(viewerBadge);
+        }
+
+        // =============================
+        // BUTTON LISTENERS (admin only)
+        // =============================
+        if (isAdmin) {
+            teams.forEach((team) => {
+                const minusBtn = document.getElementById(`minus-btn${team.id === 1 ? "" : team.id}`);
+                const plusBtn = document.getElementById(`plus-btn${team.id === 1 ? "" : team.id}`);
+
+                minusBtn.addEventListener("click", () => changeScore(team.id, -1));
+                plusBtn.addEventListener("click", () => changeScore(team.id, 1));
+            });
+        }
 
         // =============================
         // SCORE FUNCTIONS
@@ -314,3 +349,4 @@
 
 </body>
 </html>
+
