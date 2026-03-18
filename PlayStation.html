@@ -5,6 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>9Gamers — Tournament</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Handjet:wght@400;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -24,11 +26,12 @@
 - { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-background: var(–bg);
-color: var(–text);
-font-family: ‘Rajdhani’, sans-serif;
+background: #000000 !important;
+color: #f0f0f0;
+font-family: ‘Rajdhani’, Arial, sans-serif;
 min-height: 100vh;
 overflow-x: auto;
+-webkit-text-size-adjust: 100%;
 }
 
 /* Grid background */
@@ -54,7 +57,7 @@ display: flex;
 -webkit-align-items: center;
 align-items: center;
 gap: 14px;
-border-bottom: 1px solid var(–border);
+border-bottom: 1px solid #2a0a0a;
 background: rgba(0,0,0,0.95);
 -webkit-backdrop-filter: blur(10px);
 backdrop-filter: blur(10px);
@@ -65,7 +68,7 @@ z-index: 100;
 }
 
 .logo {
-font-family: ‘Handjet’, cursive;
+font-family: ‘Handjet’, Arial, sans-serif;
 font-size: 30px;
 font-weight: 900;
 color: #b90303;
@@ -74,9 +77,9 @@ text-shadow: 0 0 20px rgba(185,3,3,0.5);
 }
 
 .page-title {
-font-family: ‘Handjet’, cursive;
+font-family: ‘Handjet’, Arial, sans-serif;
 font-size: 22px;
-color: var(–muted);
+color: #555555;
 letter-spacing: 3px;
 margin-left: 4px;
 }
@@ -85,9 +88,9 @@ margin-left: 4px;
 margin-left: auto;
 padding: 8px 18px;
 background: transparent;
-border: 1px solid var(–border);
+border: 1px solid #2a0a0a;
 border-radius: 4px;
-color: var(–muted);
+color: #555555;
 font-family: ‘Rajdhani’, sans-serif;
 font-size: 13px;
 font-weight: 700;
@@ -97,7 +100,7 @@ cursor: pointer;
 text-decoration: none;
 transition: all 0.2s;
 }
-.back-btn:hover { color: var(–text); border-color: var(–text); }
+.back-btn:hover { color: #f0f0f0; border-color: #f0f0f0; }
 
 /* ── SETUP SCREEN ── */
 #setup-screen {
@@ -107,7 +110,7 @@ padding: 0 24px;
 }
 
 .setup-title {
-font-family: ‘Handjet’, cursive;
+font-family: ‘Handjet’, Arial, sans-serif;
 font-size: 52px;
 font-weight: 900;
 letter-spacing: 4px;
@@ -116,7 +119,7 @@ margin-bottom: 6px;
 }
 
 .setup-sub {
-color: var(–muted);
+color: #555555;
 font-size: 13px;
 letter-spacing: 3px;
 text-transform: uppercase;
@@ -137,8 +140,9 @@ display: flex;
 -webkit-align-items: center;
 align-items: center;
 gap: 10px;
-background: var(–card);
-border: 1px solid var(–border);
+background: #111111;
+background-color: #111111;
+border: 1px solid #2a0a0a;
 border-radius: 6px;
 padding: 10px 14px;
 -webkit-transition: border-color 0.2s;
@@ -146,14 +150,14 @@ transition: border-color 0.2s;
 }
 
 .player-input-wrap:focus-within {
-border-color: var(–accent);
+border-color: #b90303;
 }
 
 .player-num {
-font-family: ‘Handjet’, cursive;
+font-family: ‘Handjet’, Arial, sans-serif;
 font-size: 20px;
 font-weight: 700;
-color: var(–muted);
+color: #555555;
 width: 24px;
 flex-shrink: 0;
 }
@@ -161,7 +165,7 @@ flex-shrink: 0;
 .player-input {
 background: transparent;
 border: none;
-color: var(–text);
+color: #f0f0f0;
 font-family: ‘Rajdhani’, sans-serif;
 font-size: 15px;
 font-weight: 600;
@@ -169,21 +173,25 @@ outline: none;
 width: 100%;
 }
 
-.player-input::placeholder { color: var(–muted); }
+.player-input::placeholder { color: #555555; }
 
 .generate-btn {
 width: 100%;
 padding: 16px;
-background: var(–accent);
+background: #b90303;
+background-color: #b90303;
 border: none;
 border-radius: 6px;
-color: white;
-font-family: ‘Handjet’, cursive;
+color: #ffffff;
+font-family: ‘Handjet’, Arial, sans-serif;
 font-size: 26px;
 font-weight: 700;
 letter-spacing: 4px;
 cursor: pointer;
+-webkit-transition: all 0.2s;
 transition: all 0.2s;
+-webkit-appearance: none;
+appearance: none;
 }
 
 .generate-btn:hover {
@@ -209,7 +217,7 @@ gap: 12px;
 }
 
 .bracket-title {
-font-family: ‘Handjet’, cursive;
+font-family: ‘Handjet’, Arial, sans-serif;
 font-size: 40px;
 font-weight: 900;
 letter-spacing: 4px;
@@ -218,9 +226,9 @@ letter-spacing: 4px;
 .reset-btn {
 padding: 10px 22px;
 background: transparent;
-border: 1px solid var(–accent);
+border: 1px solid #b90303;
 border-radius: 4px;
-color: var(–accent);
+color: #b90303;
 font-family: ‘Rajdhani’, sans-serif;
 font-size: 13px;
 font-weight: 700;
@@ -255,10 +263,10 @@ position: relative;
 }
 
 .round-label {
-font-family: ‘Handjet’, cursive;
+font-family: ‘Handjet’, Arial, sans-serif;
 font-size: 16px;
 letter-spacing: 3px;
-color: var(–muted);
+color: #555555;
 text-transform: uppercase;
 text-align: center;
 margin-bottom: 16px;
@@ -282,8 +290,8 @@ margin: 16px 0;
 }
 
 .match-card {
-background: var(–card);
-border: 1px solid var(–border);
+background: #111111;
+border: 1px solid #2a0a0a;
 border-radius: 8px;
 width: 220px;
 overflow: hidden;
@@ -291,17 +299,17 @@ overflow: hidden;
 transition: border-color 0.3s;
 }
 
-.match-card.active { border-color: var(–accent); box-shadow: 0 0 12px rgba(185,3,3,0.2); }
-.match-card.done { border-color: var(–border); opacity: 0.8; }
+.match-card.active { border-color: #b90303; box-shadow: 0 0 12px rgba(185,3,3,0.2); }
+.match-card.done { border-color: #2a0a0a; opacity: 0.8; }
 
 .match-number {
-background: var(–surface);
+background: #0d0d0d;
 padding: 5px 12px;
 font-size: 10px;
 letter-spacing: 3px;
-color: var(–muted);
+color: #555555;
 text-transform: uppercase;
-border-bottom: 1px solid var(–border);
+border-bottom: 1px solid #2a0a0a;
 }
 
 .team-slot {
@@ -319,7 +327,7 @@ position: relative;
 gap: 8px;
 }
 
-.team-slot:first-of-type { border-bottom: 1px solid var(–border); }
+.team-slot:first-of-type { border-bottom: 1px solid #2a0a0a; }
 
 .team-slot:hover:not(.empty):not(.selected) {
 background: rgba(255,255,255,0.04);
@@ -362,14 +370,14 @@ text-overflow: ellipsis;
 .team-name-line.p2 {
 font-size: 11px;
 font-weight: 500;
-color: var(–muted);
+color: #555555;
 }
 
 .win-indicator {
 width: 20px;
 height: 20px;
 border-radius: 50%;
-border: 1.5px solid var(–border);
+border: 1.5px solid #2a0a0a;
 display: -webkit-flex;
 display: flex;
 -webkit-align-items: center;
@@ -384,14 +392,14 @@ transition: all 0.2s;
 }
 
 .team-slot.winner .win-indicator {
-background: var(–accent);
-border-color: var(–accent);
+background: #b90303;
+border-color: #b90303;
 color: white;
 box-shadow: 0 0 8px rgba(185,3,3,0.6);
 }
 
 .team-slot.loser .win-indicator {
-border-color: var(–muted);
+border-color: #555555;
 }
 
 /* ── CONNECTOR LINES ── */
@@ -423,7 +431,7 @@ justify-content: center;
 
 .champion-card {
 background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(255,215,0,0.05));
-border: 1.5px solid var(–gold);
+border: 1.5px solid #ffd700;
 border-radius: 10px;
 padding: 24px 32px;
 text-align: center;
@@ -443,31 +451,31 @@ to   { transform: scale(1);   opacity: 1; }
 .champ-trophy { font-size: 40px; margin-bottom: 8px; }
 
 .champ-label {
-font-family: ‘Handjet’, cursive;
+font-family: ‘Handjet’, Arial, sans-serif;
 font-size: 14px;
 letter-spacing: 4px;
-color: var(–gold);
+color: #ffd700;
 text-transform: uppercase;
 margin-bottom: 6px;
 opacity: 0.7;
 }
 
 .champ-name {
-font-family: ‘Handjet’, cursive;
+font-family: ‘Handjet’, Arial, sans-serif;
 font-size: 28px;
 font-weight: 900;
-color: var(–gold);
+color: #ffd700;
 letter-spacing: 2px;
 line-height: 1.2;
 }
 
 .champ-pending {
-font-family: ‘Handjet’, cursive;
+font-family: ‘Handjet’, Arial, sans-serif;
 font-size: 18px;
-color: var(–muted);
+color: #555555;
 letter-spacing: 3px;
 padding: 20px;
-border: 1px dashed var(–border);
+border: 1px dashed #2a0a0a;
 border-radius: 8px;
 min-width: 180px;
 text-align: center;
@@ -489,8 +497,8 @@ display: flex;
 -webkit-align-items: center;
 align-items: center;
 gap: 8px;
-background: var(–card);
-border: 1px solid var(–border);
+background: #111111;
+border: 1px solid #2a0a0a;
 border-radius: 30px;
 padding: 6px 14px;
 font-size: 13px;
@@ -506,7 +514,7 @@ border-radius: 50%;
 /* Round separator arrow */
 .arrow-sep {
 font-size: 24px;
-color: var(–accent);
+color: #b90303;
 padding: 0 4px;
 align-self: center;
 margin-top: 32px;
@@ -522,11 +530,11 @@ to   { opacity: 1; transform: translateY(0); }
 
 .instruction {
 font-size: 13px;
-color: var(–muted);
+color: #555555;
 letter-spacing: 1px;
 margin-bottom: 24px;
 }
-.instruction span { color: var(–accent-bright); }
+.instruction span { color: #ff2020; }
 </style>
 
 </head>
@@ -655,7 +663,7 @@ function renderLegend() {
     <div class="legend-chip">
       <div class="legend-dot" style="background:${t.color}"></div>
       <span style="color:${t.color}">${t.p1}</span>
-      <span style="color:var(--muted)">+</span>
+      <span style="color:#555555">+</span>
       <span style="color:${t.color}">${t.p2}</span>
     </div>
   `).join('');
@@ -728,7 +736,7 @@ function buildMatchEl(match, roundIdx, matchIdx) {
 function buildTeamSlot(match, team, roundIdx, matchIdx, side) {
   if (!team) {
     return `<div class="team-slot empty">
-      <div class="team-names"><div class="team-name-line" style="color:var(--muted)">TBD</div></div>
+      <div class="team-names"><div class="team-name-line" style="color:#555555">TBD</div></div>
       <div class="win-indicator"></div>
     </div>`;
   }
