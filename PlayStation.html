@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9Gamers — Tournament</title>
+<link href="https://fonts.googleapis.com/css2?family=Handjet:wght@400;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000;
+    --surface: #0d0d0d;
+    --card: #111111;
+    --border: #2a0a0a;
+    --accent: #b90303;
+    --accent-bright: #ff2020;
+    --gold: #ffd700;
+    --text: #f0f0f0;
+    --muted: #555555;
+    --win: #b90303;
+    --lose: #1a1a1a;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+background: var(–bg);
+color: var(–text);
+font-family: ‘Rajdhani’, sans-serif;
+min-height: 100vh;
+overflow-x: auto;
+}
+
+/* Grid background */
+body::before {
+content: ‘’;
+position: fixed;
+inset: 0;
+background-image:
+linear-gradient(rgba(185,3,3,0.06) 1px, transparent 1px),
+linear-gradient(90deg, rgba(185,3,3,0.06) 1px, transparent 1px);
+background-size: 44px 44px;
+pointer-events: none;
+z-index: 0;
+}
+
+.wrap { position: relative; z-index: 1; }
+
+/* ── HEADER ── */
+header {
+padding: 18px 28px;
+display: flex;
+align-items: center;
+gap: 14px;
+border-bottom: 1px solid var(–border);
+background: rgba(0,0,0,0.95);
+backdrop-filter: blur(10px);
+position: sticky;
+top: 0;
+z-index: 100;
+}
+
+.logo {
+font-family: ‘Handjet’, cursive;
+font-size: 30px;
+font-weight: 900;
+color: #b90303;
+letter-spacing: 2px;
+text-shadow: 0 0 20px rgba(185,3,3,0.5);
+}
+
+.page-title {
+font-family: ‘Handjet’, cursive;
+font-size: 22px;
+color: var(–muted);
+letter-spacing: 3px;
+margin-left: 4px;
+}
+
+.back-btn {
+margin-left: auto;
+padding: 8px 18px;
+background: transparent;
+border: 1px solid var(–border);
+border-radius: 4px;
+color: var(–muted);
+font-family: ‘Rajdhani’, sans-serif;
+font-size: 13px;
+font-weight: 700;
+letter-spacing: 2px;
+text-transform: uppercase;
+cursor: pointer;
+text-decoration: none;
+transition: all 0.2s;
+}
+.back-btn:hover { color: var(–text); border-color: var(–text); }
+
+/* ── SETUP SCREEN ── */
+#setup-screen {
+max-width: 560px;
+margin: 60px auto;
+padding: 0 24px;
+}
+
+.setup-title {
+font-family: ‘Handjet’, cursive;
+font-size: 52px;
+font-weight: 900;
+letter-spacing: 4px;
+line-height: 1;
+margin-bottom: 6px;
+}
+
+.setup-sub {
+color: var(–muted);
+font-size: 13px;
+letter-spacing: 3px;
+text-transform: uppercase;
+margin-bottom: 36px;
+}
+
+.players-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 10px;
+margin-bottom: 28px;
+}
+
+.player-input-wrap {
+display: flex;
+align-items: center;
+gap: 10px;
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 6px;
+padding: 10px 14px;
+transition: border-color 0.2s;
+}
+
+.player-input-wrap:focus-within {
+border-color: var(–accent);
+}
+
+.player-num {
+font-family: ‘Handjet’, cursive;
+font-size: 20px;
+font-weight: 700;
+color: var(–muted);
+width: 24px;
+flex-shrink: 0;
+}
+
+.player-input {
+background: transparent;
+border: none;
+color: var(–text);
+font-family: ‘Rajdhani’, sans-serif;
+font-size: 15px;
+font-weight: 600;
+outline: none;
+width: 100%;
+}
+
+.player-input::placeholder { color: var(–muted); }
+
+.generate-btn {
+width: 100%;
+padding: 16px;
+background: var(–accent);
+border: none;
+border-radius: 6px;
+color: white;
+font-family: ‘Handjet’, cursive;
+font-size: 26px;
+font-weight: 700;
+letter-spacing: 4px;
+cursor: pointer;
+transition: all 0.2s;
+}
+
+.generate-btn:hover {
+background: #ff2020;
+box-shadow: 0 0 30px rgba(185,3,3,0.6);
+transform: translateY(-2px);
+}
+
+/* ── BRACKET SCREEN ── */
+#bracket-screen { display: none; padding: 32px 28px; }
+
+.bracket-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+margin-bottom: 32px;
+flex-wrap: wrap;
+gap: 12px;
+}
+
+.bracket-title {
+font-family: ‘Handjet’, cursive;
+font-size: 40px;
+font-weight: 900;
+letter-spacing: 4px;
+}
+
+.reset-btn {
+padding: 10px 22px;
+background: transparent;
+border: 1px solid var(–accent);
+border-radius: 4px;
+color: var(–accent);
+font-family: ‘Rajdhani’, sans-serif;
+font-size: 13px;
+font-weight: 700;
+letter-spacing: 2px;
+text-transform: uppercase;
+cursor: pointer;
+transition: all 0.2s;
+}
+.reset-btn:hover { background: rgba(255,60,110,0.1); }
+
+/* ── BRACKET LAYOUT ── */
+.bracket {
+display: flex;
+align-items: center;
+gap: 0;
+overflow-x: auto;
+padding-bottom: 20px;
+min-width: fit-content;
+}
+
+.round {
+display: flex;
+flex-direction: column;
+gap: 0;
+position: relative;
+}
+
+.round-label {
+font-family: ‘Handjet’, cursive;
+font-size: 16px;
+letter-spacing: 3px;
+color: var(–muted);
+text-transform: uppercase;
+text-align: center;
+margin-bottom: 16px;
+padding: 0 24px;
+}
+
+.matches-col {
+display: flex;
+flex-direction: column;
+justify-content: space-around;
+padding: 0 24px;
+}
+
+/* ── MATCH CARD ── */
+.match {
+position: relative;
+margin: 16px 0;
+}
+
+.match-card {
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 8px;
+width: 220px;
+overflow: hidden;
+transition: border-color 0.3s;
+}
+
+.match-card.active { border-color: var(–accent); box-shadow: 0 0 12px rgba(185,3,3,0.2); }
+.match-card.done { border-color: var(–border); opacity: 0.8; }
+
+.match-number {
+background: var(–surface);
+padding: 5px 12px;
+font-size: 10px;
+letter-spacing: 3px;
+color: var(–muted);
+text-transform: uppercase;
+border-bottom: 1px solid var(–border);
+}
+
+.team-slot {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 10px 12px;
+cursor: pointer;
+transition: background 0.15s;
+position: relative;
+gap: 8px;
+}
+
+.team-slot:first-of-type { border-bottom: 1px solid var(–border); }
+
+.team-slot:hover:not(.empty):not(.selected) {
+background: rgba(255,255,255,0.04);
+}
+
+.team-slot.winner {
+background: rgba(185,3,3,0.15);
+}
+
+.team-slot.loser {
+background: rgba(0,0,0,0.3);
+opacity: 0.45;
+}
+
+.team-slot.empty {
+cursor: default;
+opacity: 0.4;
+}
+
+.team-names {
+display: flex;
+flex-direction: column;
+gap: 2px;
+flex: 1;
+min-width: 0;
+}
+
+.team-name-line {
+font-size: 13px;
+font-weight: 700;
+letter-spacing: 0.5px;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.team-name-line.p2 {
+font-size: 11px;
+font-weight: 500;
+color: var(–muted);
+}
+
+.win-indicator {
+width: 20px;
+height: 20px;
+border-radius: 50%;
+border: 1.5px solid var(–border);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 10px;
+flex-shrink: 0;
+transition: all 0.2s;
+}
+
+.team-slot.winner .win-indicator {
+background: var(–accent);
+border-color: var(–accent);
+color: white;
+box-shadow: 0 0 8px rgba(185,3,3,0.6);
+}
+
+.team-slot.loser .win-indicator {
+border-color: var(–muted);
+}
+
+/* ── CONNECTOR LINES ── */
+.connector {
+display: flex;
+align-items: center;
+width: 48px;
+position: relative;
+flex-shrink: 0;
+}
+
+.connector svg {
+width: 48px;
+overflow: visible;
+}
+
+/* ── CHAMPION ── */
+.champion-col {
+padding: 0 24px;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+}
+
+.champion-card {
+background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(255,215,0,0.05));
+border: 1.5px solid var(–gold);
+border-radius: 10px;
+padding: 24px 32px;
+text-align: center;
+min-width: 200px;
+box-shadow: 0 0 40px rgba(255,215,0,0.15);
+display: none;
+animation: champAppear 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.champion-card.show { display: block; }
+
+@keyframes champAppear {
+from { transform: scale(0.8); opacity: 0; }
+to   { transform: scale(1);   opacity: 1; }
+}
+
+.champ-trophy { font-size: 40px; margin-bottom: 8px; }
+
+.champ-label {
+font-family: ‘Handjet’, cursive;
+font-size: 14px;
+letter-spacing: 4px;
+color: var(–gold);
+text-transform: uppercase;
+margin-bottom: 6px;
+opacity: 0.7;
+}
+
+.champ-name {
+font-family: ‘Handjet’, cursive;
+font-size: 28px;
+font-weight: 900;
+color: var(–gold);
+letter-spacing: 2px;
+line-height: 1.2;
+}
+
+.champ-pending {
+font-family: ‘Handjet’, cursive;
+font-size: 18px;
+color: var(–muted);
+letter-spacing: 3px;
+padding: 20px;
+border: 1px dashed var(–border);
+border-radius: 8px;
+min-width: 180px;
+text-align: center;
+}
+
+/* ── TEAMS LEGEND ── */
+.teams-legend {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+margin-bottom: 28px;
+}
+
+.legend-chip {
+display: flex;
+align-items: center;
+gap: 8px;
+background: var(–card);
+border: 1px solid var(–border);
+border-radius: 30px;
+padding: 6px 14px;
+font-size: 13px;
+font-weight: 600;
+}
+
+.legend-dot {
+width: 8px;
+height: 8px;
+border-radius: 50%;
+}
+
+/* Round separator arrow */
+.arrow-sep {
+font-size: 24px;
+color: var(–accent);
+padding: 0 4px;
+align-self: center;
+margin-top: 32px;
+opacity: 0.5;
+}
+
+@keyframes fadeSlide {
+from { opacity: 0; transform: translateY(16px); }
+to   { opacity: 1; transform: translateY(0); }
+}
+
+.match { animation: fadeSlide 0.4s ease both; }
+
+.instruction {
+font-size: 13px;
+color: var(–muted);
+letter-spacing: 1px;
+margin-bottom: 24px;
+}
+.instruction span { color: var(–accent-bright); }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">9GAMERS</div>
+    <div class="page-title">/ TOURNAMENT</div>
+    <a href="index.html" class="back-btn">← Back</a>
+  </header>
+
+  <!-- ── SETUP SCREEN ── -->
+
+  <div id="setup-screen">
+    <div class="setup-title">2 VS 2</div>
+    <div class="setup-sub">Enter 8 players · Teams drawn randomly</div>
+
+```
+<div class="players-grid" id="players-grid">
+  <!-- generated by JS -->
+</div>
+
+<button class="generate-btn" onclick="generateBracket()">⚡ GENERATE BRACKET</button>
+```
+
+  </div>
+
+  <!-- ── BRACKET SCREEN ── -->
+
+  <div id="bracket-screen">
+    <div class="bracket-header">
+      <div>
+        <div class="bracket-title">🏆 BRACKET</div>
+        <div class="instruction">Click a team to mark them as <span>winner</span></div>
+      </div>
+      <button class="reset-btn" onclick="resetTournament()">↺ New Tournament</button>
+    </div>
+
+```
+<div class="teams-legend" id="teams-legend"></div>
+<div class="bracket" id="bracket"></div>
+```
+
+  </div>
+
+</div>
+
+<script>
+// ── TEAM COLORS ──
+const TEAM_COLORS = ['#b90303','#ff6600','#cc0066','#990099','#ff3300','#cc3300','#ff0066','#660000'];
+
+// ── STATE ──
+let teams = [];       // [{name, p1, p2, color}]
+let bracket = [];     // rounds: [[{teamA, teamB, winner}]]
+
+// ── BUILD PLAYER INPUTS ──
+(function buildInputs() {
+  const grid = document.getElementById('players-grid');
+  for (let i = 1; i <= 8; i++) {
+    grid.innerHTML += `
+      <div class="player-input-wrap">
+        <span class="player-num">${i}</span>
+        <input class="player-input" id="p${i}" placeholder="Player ${i}" maxlength="14">
+      </div>`;
+  }
+})();
+
+// ── SHUFFLE ──
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ── GENERATE ──
+function generateBracket() {
+  // Collect player names
+  const players = [];
+  for (let i = 1; i <= 8; i++) {
+    const val = document.getElementById(`p${i}`).value.trim();
+    players.push(val || `Player ${i}`);
+  }
+
+  // Shuffle & pair into 4 teams of 2
+  const shuffled = shuffle(players);
+  teams = [];
+  for (let i = 0; i < 4; i++) {
+    teams.push({
+      id: i,
+      p1: shuffled[i * 2],
+      p2: shuffled[i * 2 + 1],
+      color: TEAM_COLORS[i],
+      name: `Team ${i + 1}`
+    });
+  }
+
+  // Build bracket rounds
+  // Round 1: Match 1 (T0 vs T1), Match 2 (T2 vs T3)
+  // Semi/Final: winners face off
+  bracket = [
+    [
+      { id: 'R1M1', teamA: teams[0], teamB: teams[1], winner: null },
+      { id: 'R1M2', teamA: teams[2], teamB: teams[3], winner: null },
+    ],
+    [
+      { id: 'R2M1', teamA: null, teamB: null, winner: null }, // filled by R1 winners
+    ]
+  ];
+
+  // Switch screens
+  document.getElementById('setup-screen').style.display = 'none';
+  document.getElementById('bracket-screen').style.display = 'block';
+
+  renderLegend();
+  renderBracket();
+}
+
+// ── LEGEND ──
+function renderLegend() {
+  const el = document.getElementById('teams-legend');
+  el.innerHTML = teams.map(t => `
+    <div class="legend-chip">
+      <div class="legend-dot" style="background:${t.color}"></div>
+      <span style="color:${t.color}">${t.p1}</span>
+      <span style="color:var(--muted)">+</span>
+      <span style="color:${t.color}">${t.p2}</span>
+    </div>
+  `).join('');
+}
+
+// ── RENDER BRACKET ──
+function renderBracket() {
+  const el = document.getElementById('bracket');
+  el.innerHTML = '';
+
+  // Round 1
+  el.appendChild(buildRoundEl('ROUND 1', bracket[0], 0));
+
+  // Arrow
+  const arrow = document.createElement('div');
+  arrow.className = 'arrow-sep';
+  arrow.textContent = '▶';
+  el.appendChild(arrow);
+
+  // Final
+  el.appendChild(buildRoundEl('FINAL', bracket[1], 1));
+
+  // Arrow
+  const arrow2 = document.createElement('div');
+  arrow2.className = 'arrow-sep';
+  arrow2.textContent = '▶';
+  el.appendChild(arrow2);
+
+  // Champion
+  const champCol = document.createElement('div');
+  champCol.className = 'champion-col';
+  champCol.innerHTML = buildChampionEl();
+  el.appendChild(champCol);
+}
+
+function buildRoundEl(label, matches, roundIdx) {
+  const round = document.createElement('div');
+  round.className = 'round';
+  round.innerHTML = `<div class="round-label">${label}</div>`;
+
+  const col = document.createElement('div');
+  col.className = 'matches-col';
+
+  matches.forEach((match, mIdx) => {
+    col.appendChild(buildMatchEl(match, roundIdx, mIdx));
+  });
+
+  round.appendChild(col);
+  return round;
+}
+
+function buildMatchEl(match, roundIdx, matchIdx) {
+  const wrap = document.createElement('div');
+  wrap.className = 'match';
+
+  const isDone = match.winner !== null;
+  const hasTeams = match.teamA && match.teamB;
+
+  wrap.innerHTML = `
+    <div class="match-card ${isDone ? 'done' : hasTeams ? 'active' : ''}">
+      <div class="match-number">Match ${matchIdx + 1}</div>
+      ${buildTeamSlot(match, match.teamA, roundIdx, matchIdx, 'A')}
+      ${buildTeamSlot(match, match.teamB, roundIdx, matchIdx, 'B')}
+    </div>
+  `;
+
+  return wrap;
+}
+
+function buildTeamSlot(match, team, roundIdx, matchIdx, side) {
+  if (!team) {
+    return `<div class="team-slot empty">
+      <div class="team-names"><div class="team-name-line" style="color:var(--muted)">TBD</div></div>
+      <div class="win-indicator"></div>
+    </div>`;
+  }
+
+  const isWinner = match.winner && match.winner.id === team.id;
+  const isLoser  = match.winner && match.winner.id !== team.id;
+
+  return `
+    <div class="team-slot ${isWinner ? 'winner' : isLoser ? 'loser' : ''}"
+         onclick="setWinner(${roundIdx}, ${matchIdx}, '${side}')"
+         title="Click to mark as winner">
+      <div class="team-names">
+        <div class="team-name-line" style="color:${team.color}">${team.p1}</div>
+        <div class="team-name-line p2">${team.p2}</div>
+      </div>
+      <div class="win-indicator">${isWinner ? '✓' : ''}</div>
+    </div>`;
+}
+
+function buildChampionEl() {
+  // Check if final has a winner
+  const final = bracket[1][0];
+  if (final.winner) {
+    return `
+      <div class="champion-card show">
+        <div class="champ-trophy">🏆</div>
+        <div class="champ-label">Champion</div>
+        <div class="champ-name" style="color:${final.winner.color}">${final.winner.p1}<br>${final.winner.p2}</div>
+      </div>`;
+  }
+  return `<div class="champ-pending">🏆<br>Champion<br>TBD</div>`;
+}
+
+// ── SET WINNER ──
+function setWinner(roundIdx, matchIdx, side) {
+  const match = bracket[roundIdx][matchIdx];
+  if (!match.teamA || !match.teamB) return;
+
+  const chosen = side === 'A' ? match.teamA : match.teamB;
+
+  // Toggle off if clicking same winner
+  if (match.winner && match.winner.id === chosen.id) {
+    match.winner = null;
+    // Clear next round if it was propagated
+    if (roundIdx === 0) {
+      clearFinalSlot(matchIdx);
+    }
+    renderBracket();
+    return;
+  }
+
+  match.winner = chosen;
+
+  // Propagate to next round
+  if (roundIdx === 0) {
+    propagateToFinal();
+  }
+
+  renderBracket();
+}
+
+function propagateToFinal() {
+  const r1 = bracket[0];
+  const final = bracket[1][0];
+
+  // Winner of Match 1 → teamA of final
+  // Winner of Match 2 → teamB of final
+  const newA = r1[0].winner || null;
+  const newB = r1[1].winner || null;
+
+  // If teams changed, reset final winner
+  if (
+    (final.teamA?.id !== newA?.id) ||
+    (final.teamB?.id !== newB?.id)
+  ) {
+    final.winner = null;
+  }
+
+  final.teamA = newA;
+  final.teamB = newB;
+}
+
+function clearFinalSlot(matchIdx) {
+  const final = bracket[1][0];
+  if (matchIdx === 0) final.teamA = null;
+  if (matchIdx === 1) final.teamB = null;
+  final.winner = null;
+}
+
+// ── RESET ──
+function resetTournament() {
+  document.getElementById('bracket-screen').style.display = 'none';
+  document.getElementById('setup-screen').style.display = 'block';
+  teams = [];
+  bracket = [];
+}
+</script>
+
+</body>
+</html>
