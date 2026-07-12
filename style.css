@@ -6,6 +6,10 @@
 /* 9 Gamers omage png */
 /* https://i.ibb.co/HprWJKV/9-Gamers-logo.png */
 
+/* Arabic text gets its own font entirely */
+:lang(ar) {
+  font-family: "Cairo", "Noto Kufi Arabic", sans-serif;
+}
 
 :root {
   touch-action: pan-x pan-y;
